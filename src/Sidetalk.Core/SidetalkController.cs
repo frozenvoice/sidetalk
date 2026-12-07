@@ -193,6 +193,10 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
                     checks, processes);
             }
             processPolicy = ProcessPolicyStatus.NoProcesses;
+            // Location limits launch, not the observation or stop of an already owned process.
+            if (string.Equals(Path.GetFileName(kakao.Path), KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
+                !KakaoExecutable.IsMachineModernPath(kakao.Path!))
+                return Snapshot(Readiness.Blocked, "카카오톡 설치 위치를 확인해주세요", KakaoExecutable.ModernLocationGuidance, checks, []);
             // Current policy, ownership and command evidence determine execution.
             // Optional recurrence prevention and shared-INI repair permissions are
             // inspected separately; unfinished mutation evidence is checked above.
@@ -327,8 +331,9 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
             if (quickLaunch is not null) RequireQuickLaunchReadiness(verified);
             if (!(launch ? verified.CanLaunch : verified.CanStop)) throw new InvalidOperationException(verified.Detail);
             if (store.Load() != profile || verified.BoxName != profile.BoxName || verified.StoragePath != profile.StoragePath ||
-                verified.Kakao.Path != snapshot.Kakao.Path || verified.Sandboxie.Path != snapshot.Sandboxie.Path)
-                throw new InvalidDataException("실행 준비 중 프로필 또는 설치 경로가 바뀌었습니다.");
+                verified.Kakao.Path != snapshot.Kakao.Path || verified.Kakao.Version != snapshot.Kakao.Version ||
+                verified.Sandboxie.Path != snapshot.Sandboxie.Path)
+                throw new InvalidDataException("명령을 준비하는 동안 프로필, 설치 경로 또는 카카오톡 버전이 바뀌었습니다.");
             if (quickLaunch is not null) RequireQuickLaunchPermission(quickLaunch, verified, final.Approval);
             var action = launch ? SidetalkCommandAction.Launch : SidetalkCommandAction.Stop;
             var command = launch ? SandboxieCommands.Launch(startExe, profile.BoxName, snapshot.Kakao.Path!) : SandboxieCommands.Stop(startExe, profile.BoxName);
@@ -377,6 +382,11 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
             {
                 var observed = await Task.Run(() => Inspect(leaseHeld: true));
                 if (quickLaunch is not null) quickLaunch.LastSnapshot = observed;
+                // A verified empty box settles Stop even when the host layout blocks the next launch.
+                if (!launch && observed.State == Readiness.Blocked && observed.CurrentConfigurationVerified && observed.CommandPending == false &&
+                    pendingRecord is null && !commandLifecycle.IsPending &&
+                    observed.AdminRights?.ProcessState == BoxProcessState.Empty &&
+                    commandLifecycle.LastResult.Outcome == CommandLifecycleOutcome.StopSucceeded) return observed;
                 if (observed.State is Readiness.Blocked or Readiness.MissingDependency)
                     throw new InvalidOperationException(observed.Detail);
                 if (!commandLifecycle.IsPending && pendingRecord is null)

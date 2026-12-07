@@ -155,6 +155,9 @@ function dotnet {
             if ($isApp -and $failStage -eq 'distribution-foreign') {
                 Set-Content -LiteralPath (Join-Path $publishOutput 'KakaoTalk.exe') -Value 'forbidden fixture' -Encoding utf8
             }
+            if ($isApp -and $failStage -eq 'distribution-foreign-ui') {
+                Set-Content -LiteralPath (Join-Path $publishOutput 'KakaoTalkUI.exe') -Value 'forbidden fixture' -Encoding utf8
+            }
             if ($isApp -and $failStage -eq 'distribution-runtime-dependent') {
                 @{ runtimeOptions = @{ framework = @{ name = 'Microsoft.WindowsDesktop.App'; version = '10.0.0' } } } |
                     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $publishOutput ($prefix + '.runtimeconfig.json')) -Encoding utf8
@@ -482,7 +485,7 @@ function Test-DualDistributionSuccess {
 
 function Test-DualDistributionFailures {
     foreach ($failure in @('app-build', 'publish-probe', 'distribution-installer', 'distribution-installer-hash',
-            'distribution-missing-runtime', 'distribution-runtime-dependent', 'distribution-foreign', 'distribution-publish-changed',
+            'distribution-missing-runtime', 'distribution-runtime-dependent', 'distribution-foreign', 'distribution-foreign-ui', 'distribution-publish-changed',
             'distribution-archive-missing', 'distribution-archive-tamper', 'distribution-archive-duplicate',
             'distribution-archive-unsafe', 'distribution-promotion')) {
         $fixture = New-DistributionFixture
@@ -498,6 +501,7 @@ function Test-DualDistributionFailures {
             'distribution-missing-runtime' { 'missing required payload file' }
             'distribution-runtime-dependent' { 'not self-contained' }
             'distribution-foreign' { 'third-party executable' }
+            'distribution-foreign-ui' { 'third-party executable' }
             'distribution-publish-changed' { 'Publish changed while preparing' }
             'distribution-archive-missing' { 'Archive is missing publish files' }
             'distribution-archive-tamper' { 'Archive content mismatch' }
@@ -511,7 +515,7 @@ function Test-DualDistributionFailures {
         Assert-SnapshotEqual $profileBefore (Get-FileSnapshot (Join-Path $fixture 'profile')) "$failure changed profile"
         Assert-DistributionClean $fixture
         if ($failure -in @('app-build', 'publish-probe', 'distribution-missing-runtime', 'distribution-runtime-dependent',
-                'distribution-foreign', 'distribution-archive-missing', 'distribution-archive-tamper',
+                'distribution-foreign', 'distribution-foreign-ui', 'distribution-archive-missing', 'distribution-archive-tamper',
                 'distribution-archive-duplicate', 'distribution-archive-unsafe')) {
             Assert-Equal 0 @($run.Log | Where-Object Kind -eq 'installer').Count "$failure compiled an installer after failed payload validation"
         }

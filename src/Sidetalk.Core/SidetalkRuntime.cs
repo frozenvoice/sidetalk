@@ -48,7 +48,7 @@ public sealed class SidetalkRuntime : ISidetalkRuntime
     public void VerifyCommandFiles(string startExe, string kakaoExe)
     {
         RuntimeVerifier.RequireComponent(startExe);
-        Authenticode.RequirePublisher(kakaoExe, "Kakao Corp.");
+        _ = KakaoExecutable.ReadVerifiedIdentity(kakaoExe);
     }
     // Signature verification reads the whole executable; inspection runs every few seconds.
     private (string Key, ProgramFileIdentity Identity)? programFileCache;

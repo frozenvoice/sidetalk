@@ -9,16 +9,46 @@ public static class DependencyDetector
 
     public static DependencyInfo Kakao()
     {
-        var paths = new List<string>();
+        var local = HostProfileContext.LocalApplicationData();
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        var programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+        var paths = KakaoExecutable.ModernPaths(local, programFiles, programFilesX86).ToList();
         foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
         {
             using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
             using var key = machine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\KakaoTalk.exe");
-            if (key?.GetValue(null) is string path) paths.Add(path.Trim('"'));
+            if (key?.GetValue(null) is string path && Path.IsPathFullyQualified(path.Trim('"')) &&
+                Path.GetFileName(path.Trim('"')).Equals(KakaoExecutable.LegacyName, StringComparison.OrdinalIgnoreCase))
+                paths.Add(path.Trim('"'));
         }
         paths.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Kakao", "KakaoTalk", "KakaoTalk.exe"));
         paths.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Kakao", "KakaoTalk", "KakaoTalk.exe"));
-        return Detect("공식 카카오톡", paths, ["Kakao Corp."]);
+        return ClassifyKakao(paths, File.Exists, KakaoExecutable.ReadVerifiedIdentity);
+    }
+
+    internal static DependencyInfo ClassifyKakao(IEnumerable<string> candidates, Func<string, bool> exists,
+        Func<string, ProgramFileIdentity> readVerifiedIdentity)
+    {
+        const string name = "공식 카카오톡";
+        var path = candidates.FirstOrDefault(exists);
+        if (path is null)
+            return new(name, null, "미설치", "설치 경로를 찾지 못했습니다. 공식 설치 프로그램을 확인하세요.", false)
+                { Condition = DependencyCondition.NotInstalled };
+        try
+        {
+            var identity = readVerifiedIdentity(path);
+            if (!identity.PublisherVerified) throw new InvalidDataException("공식 카카오톡 배포자 서명을 검증하지 못했습니다.");
+            var detail = Path.GetFileName(path).Equals(KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
+                !KakaoExecutable.IsMachineModernPath(path)
+                ? "설치됨 · 배포자 서명 확인 · " + KakaoExecutable.ModernLocationGuidance
+                : "설치됨 · 배포자 서명 확인";
+            return new(name, path, identity.Version, detail, true) { Condition = DependencyCondition.Verified };
+        }
+        catch (Exception error)
+        {
+            // An invalid newer installation must not silently select a leftover legacy binary.
+            return new(name, path, "확인 실패", error.Message, false) { Condition = DependencyCondition.SignatureInvalid };
+        }
     }
 
     public static DependencyInfo Sandboxie()
@@ -111,19 +141,6 @@ public static class DependencyDetector
             }
         }
         return false;
-    }
-
-    private static DependencyInfo Detect(string name, IEnumerable<string> paths, string[] publishers)
-    {
-        var path = paths.FirstOrDefault(File.Exists);
-        if (path is null) return new(name, null, "미설치", "설치 경로를 찾지 못했습니다. 공식 설치 프로그램을 확인하세요.", false) { Condition = DependencyCondition.NotInstalled };
-        var version = FileVersionInfo.GetVersionInfo(path).FileVersion?.Trim() ?? "알 수 없음";
-        try
-        {
-            Authenticode.RequirePublisher(path, publishers);
-            return new(name, path, version, "설치됨 · 배포자 서명 확인", true) { Condition = DependencyCondition.Verified };
-        }
-        catch (Exception ex) { return new(name, path, version, ex.Message, false) { Condition = DependencyCondition.SignatureInvalid }; }
     }
 
     public static void VerifySandboxieComponent(string path) => Authenticode.RequirePublisher(path, SandboxiePublishers);

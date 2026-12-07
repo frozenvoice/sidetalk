@@ -59,8 +59,8 @@ public partial class MainWindow
                 ? processState switch
                 {
                     BoxProcessState.Empty => "전용 프로세스: 조회 시점에 없음",
-                    BoxProcessState.KakaoRunning => $"전용 프로세스: KakaoTalk.exe {observation.KakaoProcessCount}개 포함 · 시작 당시 적용 규칙과 실제 토큰은 미확인",
-                    BoxProcessState.ResidualOnly => $"전용 프로세스: 잔여 {observation.ResidualProcessCount}개 · KakaoTalk.exe 없음",
+                    BoxProcessState.KakaoRunning => $"전용 프로세스: {ObservedKakaoNames(observation)} {observation.KakaoProcessCount}개 포함 · 시작 당시 적용 규칙과 실제 토큰은 미확인",
+                    BoxProcessState.ResidualOnly => $"전용 프로세스: 잔여 {observation.ResidualProcessCount}개 · 카카오톡 본체 없음",
                     _ => "전용 프로세스: 신원 미확인" + (observation.ProcessFailure is null ? string.Empty : " · " + ReadableFailure(observation.ProcessFailure))
                 }
                 : "전용 프로세스: 미확인" + (observation.ProcessFailure is null ? string.Empty : " · " + ReadableFailure(observation.ProcessFailure))));
@@ -96,7 +96,11 @@ public partial class MainWindow
                 {
                     images.Add($"확인된 박스 프로그램 파일: {file.Path}\n버전 {DisplayValue(file.Version)} · {(file.PublisherVerified ? "배포자 서명 확인" : "서명 확인 실패")}");
                     if (image.VersionDiffersFromHost == true)
-                        images.Add("호스트와 박스 프로그램 파일의 버전 차이를 확인했습니다. 보조 카카오톡을 종료하면 ‘보조 카카오톡’ 탭에서 오래된 사본을 보존 폴더로 옮길 수 있습니다.");
+                    {
+                        images.Add("호스트와 박스 프로그램 파일의 버전 차이를 확인했습니다.");
+                        if (snapshot.StaleProgramCopy is not null)
+                            images.Add("보조 카카오톡을 종료한 뒤 ‘보조 카카오톡’ 탭에서 확인된 오래된 사본을 보존 폴더로 옮길 수 있습니다.");
+                    }
                     else if (image.VersionDiffersFromHost == false)
                         images.Add("관찰한 파일 버전은 호스트와 같습니다. 업데이트 완료나 로그인 성공의 증거는 아닙니다.");
                     if (file.Failure is not null) images.Add(ReadableFailure(file.Failure));
@@ -124,7 +128,7 @@ public partial class MainWindow
             ? observation.BoxProcesses
             : observation.ProcessIds.Select(pid => new BoxProcessObservation(pid, string.Empty, 0, false)).ToArray();
         var residual = processes
-            .Where(process => !process.IdentityVerified || !process.ImageName.Equals("KakaoTalk.exe", StringComparison.OrdinalIgnoreCase))
+            .Where(process => !process.IdentityVerified || !KakaoExecutable.IsMainImageName(process.ImageName))
             .Select(process => process.IdentityVerified
                 ? $"- {SafeProcessImageName(process.ImageName)} · PID {process.ProcessId}"
                 : $"- 신원 미확인 전용 프로세스 · PID {process.ProcessId}")
@@ -139,6 +143,10 @@ public partial class MainWindow
         ResidualProcessesText.Text = "잔여 프로세스\n" + string.Join("\n", residual);
         ResidualProcessesText.Visibility = Visibility.Visible;
     }
+
+    private static string ObservedKakaoNames(AdminRightsObservation observation) => string.Join(" · ", observation.BoxProcesses
+        .Where(process => process.IdentityVerified && KakaoExecutable.IsMainImageName(process.ImageName))
+        .Select(process => process.ImageName).Distinct(StringComparer.OrdinalIgnoreCase));
 
     private static BoxProcessState GetProcessState(AdminRightsObservation? observation)
     {

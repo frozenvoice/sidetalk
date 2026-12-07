@@ -82,8 +82,7 @@ public sealed record AdminRightsObservation(IReadOnlyList<string> ExplicitValues
 
     internal static bool IsKakao(BoxProcess process) => IsKakaoName(process.ImageName);
 
-    private static bool IsKakaoName(string? imageName) =>
-        string.Equals(imageName, "KakaoTalk.exe", StringComparison.OrdinalIgnoreCase);
+    private static bool IsKakaoName(string? imageName) => KakaoExecutable.IsMainImageName(imageName);
 
     private static bool IsValidImageName(string? imageName)
     {
@@ -115,7 +114,8 @@ internal static class WindowsKakaoImageDiagnostics
                 var current = queryVerifiedProcesses().SingleOrDefault(candidate => candidate.Id == process.Id);
                 if (current != process) throw new InvalidOperationException("실행 이미지 조회 중 전용 프로세스 소속이 바뀌었습니다.");
                 using var fresh = Open(process.Id);
-                if (Creation(fresh) != creation || !ImagePath(fresh).Equals(path, StringComparison.OrdinalIgnoreCase))
+                if (Creation(fresh) != creation || !ImagePath(fresh).Equals(path, StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(Path.GetFileName(path), process.ImageName, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("실행 이미지 조회 중 프로세스 신원이 바뀌었습니다.");
                 identityVerified = true;
 
@@ -144,7 +144,7 @@ internal static class WindowsKakaoImageDiagnostics
 
     internal static bool IsExactBoxExecutable(string path, string storagePath)
     {
-        if (!Path.IsPathFullyQualified(path) || !Path.GetFileName(path).Equals("KakaoTalk.exe", StringComparison.OrdinalIgnoreCase)) return false;
+        if (!Path.IsPathFullyQualified(path) || !KakaoExecutable.IsMainImageName(Path.GetFileName(path))) return false;
         var full = Path.GetFullPath(path);
         var root = Path.GetFullPath(storagePath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
         if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return false;

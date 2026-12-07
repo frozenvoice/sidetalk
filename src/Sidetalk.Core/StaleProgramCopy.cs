@@ -70,7 +70,8 @@ public static class StaleProgramCopy
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(host);
         ArgumentNullException.ThrowIfNull(readProgramFile);
-        if (!host.Available || host.Path is null || !Version.TryParse(host.Version, out var hostVersion)) return null;
+        if (!host.Available || host.Path is null || !Path.GetFileName(host.Path).Equals(KakaoExecutable.LegacyName, StringComparison.OrdinalIgnoreCase) ||
+            !Version.TryParse(host.Version, out var hostVersion)) return null;
         var directory = MappedDirectory(profile.StoragePath, host.Path);
         if (directory is null) return null;
         ProfileStore.RejectReparseAncestors(directory);

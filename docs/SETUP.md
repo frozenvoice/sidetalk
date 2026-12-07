@@ -2,6 +2,12 @@
 
 시작 메뉴에서 **SIDETALK**를 엽니다([설치·업데이트·제거](INSTALL.md)). 소스 checkout에서는 `build-local.cmd`가 설치본을 만들고 갱신합니다. 공식 카카오톡은 사용자가 별도로 설치합니다. Sandboxie Plus가 없으면 메인 화면의 안내에서 검증된 공식 1.18.4 설치 마법사를 열 수 있습니다([Sandboxie Plus 설치](INSTALL.md#sandboxie-plus-설치)). 설치가 확인되면 아래 준비를 진행합니다.
 
+## 새 카카오톡 설치 위치
+
+새 카카오톡의 주 실행 파일은 `KakaoTalkUI.exe`입니다. SIDETALK는 `Program Files\Kakao\KakaoTalk\bin` 또는 `Program Files (x86)\Kakao\KakaoTalk\bin`에 공식 설치된 파일의 경로와 Kakao 서명을 확인한 뒤 기존 전용 환경에서 실행합니다. 이전 `KakaoTalk.exe` 설치도 지원합니다.
+
+`%LOCALAPPDATA%\Programs\Kakao\KakaoTalk\bin`에만 설치되어 있으면 서명과 버전은 표시하지만 보조 실행은 차단됩니다. 기존 격리 규칙이 사용자 폴더를 숨기기 때문입니다. 새 설치본을 두 위치에서 찾으면 Program Files 설치본을 우선합니다. 전용 프로필이나 보조 계정 데이터를 다시 만들 필요는 없습니다.
+
 ## 앱에서 한 번 승인
 
 앱은 실제 적용 INI 경로, 일반 사용자 컨텍스트의 기존 프로필과 저장소, 전용 box의 소유 표식, 전체 명시적 설정과 상속 규칙, 설치 구성요소의 서명·버전을 확인합니다. 정책 검사에서 중단된 진단의 빈 PID 배열을 전용 box가 비었다는 증거로 사용하지 않습니다. 복구 계획은 프로세스를 별도로 조회합니다.
