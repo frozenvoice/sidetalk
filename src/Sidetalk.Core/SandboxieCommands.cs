@@ -8,8 +8,11 @@ public static class SandboxieCommands
     public static ProcessStartInfo Launch(string startExe, string boxName, string kakaoExe)
     {
         var command = Base(startExe, boxName);
-        if (!Path.IsPathFullyQualified(kakaoExe) || !Path.GetFileName(kakaoExe).Equals("KakaoTalk.exe", StringComparison.OrdinalIgnoreCase))
+        if (!Path.IsPathFullyQualified(kakaoExe) || !KakaoExecutable.IsMainImageName(Path.GetFileName(kakaoExe)))
             throw new ArgumentException("공식 카카오톡의 절대 경로가 필요합니다.");
+        if (Path.GetFileName(kakaoExe).Equals(KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
+            !KakaoExecutable.IsMachineModernPath(kakaoExe))
+            throw new InvalidDataException(KakaoExecutable.ModernLocationGuidance);
         command.ArgumentList.Add(kakaoExe);
         command.WorkingDirectory = Path.GetDirectoryName(kakaoExe)!;
         return command;

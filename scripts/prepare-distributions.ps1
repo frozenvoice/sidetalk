@@ -76,7 +76,7 @@ function Get-DistributionPayload([string]$Source, [string]$Version) {
     }
     $versioned = @('Sidetalk.exe', 'Sidetalk.dll', 'Sidetalk.Core.dll',
         'tools/IsolationProbe/Sidetalk.IsolationProbe.exe', 'tools/IsolationProbe/Sidetalk.IsolationProbe.dll')
-    $forbidden = @('KakaoTalk.exe', 'Start.exe', 'SandMan.exe', 'SbieCtrl.exe', 'SbieSvc.exe', 'SbieDll.dll', 'SbieDrv.sys', 'SbieIni.exe')
+    $forbidden = @('KakaoTalk.exe', 'KakaoTalkUI.exe', 'Start.exe', 'SandMan.exe', 'SbieCtrl.exe', 'SbieSvc.exe', 'SbieDll.dll', 'SbieDrv.sys', 'SbieIni.exe')
     foreach ($file in @(Get-ChildItem -LiteralPath $Source -Recurse -File -Force | Sort-Object FullName)) {
         if ($forbidden -contains $file.Name) { throw "Publish contains a third-party executable that must not be redistributed: $($file.Name)" }
         $path = [IO.Path]::GetRelativePath($Source, $file.FullName).Replace('\', '/')

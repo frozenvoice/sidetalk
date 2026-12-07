@@ -19,18 +19,22 @@ public static class HostProfileContext
         if (packageStatus != 15700) // APPMODEL_ERROR_NO_PACKAGE
             throw new InvalidOperationException("패키지 파일 가상화가 적용될 수 있는 실행입니다. 시작 메뉴의 SIDETALK로 열어 현재 일반 사용자 환경을 확인하세요.");
 
-        var id = LocalAppDataId;
-        var status = SHGetKnownFolderPath(ref id, 0x4000, IntPtr.Zero, out var pointer);
-        if (status != 0) Marshal.ThrowExceptionForHR(status);
-        string local;
-        try { local = Marshal.PtrToStringUni(pointer) ?? throw new InvalidDataException("실제 사용자 저장 경로를 확인하지 못했습니다."); }
-        finally { Marshal.FreeCoTaskMem(pointer); }
+        var local = LocalApplicationData();
         var expected = Path.GetFullPath(Path.Combine(local, "SIDETALK"));
         if (!SamePath(expected, store.Root))
             throw new InvalidDataException("복구 대상이 현재 일반 사용자의 SIDETALK 저장 경로가 아닙니다.");
         ProfileStore.RejectReparseAncestors(expected);
         VerifyNearestExistingPath(expected);
         VerifyNearestExistingPath(store.ProfilePath);
+    }
+
+    internal static string LocalApplicationData()
+    {
+        var id = LocalAppDataId;
+        var status = SHGetKnownFolderPath(ref id, 0x4000, IntPtr.Zero, out var pointer);
+        if (status != 0) Marshal.ThrowExceptionForHR(status);
+        try { return Marshal.PtrToStringUni(pointer) ?? throw new InvalidDataException("실제 사용자 저장 경로를 확인하지 못했습니다."); }
+        finally { Marshal.FreeCoTaskMem(pointer); }
     }
 
     private static void VerifyNearestExistingPath(string path)

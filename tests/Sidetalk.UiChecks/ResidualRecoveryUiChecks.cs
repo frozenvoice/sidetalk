@@ -65,7 +65,7 @@ internal static class ResidualRecoveryUiChecks
                 "Blocked cleanup reason is not available");
         });
 
-        var kakao = helpers[0] with { ImageName = "KakaoTalk.exe" };
+        var kakao = helpers[0] with { ImageName = "KakaoTalkUI.exe" };
         Verify(missing with
         {
             BoxProcessIds = [kakao.Id],
@@ -78,6 +78,8 @@ internal static class ResidualRecoveryUiChecks
         {
             Check(Text(window, "AdminRightsActionText").Contains("트레이 메뉴에서 정상 종료", StringComparison.Ordinal), "Running KakaoTalk lacks normal exit guidance");
             Check(Find<Button>(window, "ResidualCleanupButton").Visibility == Visibility.Collapsed, "Running KakaoTalk exposed residual cleanup");
+            Check(Text(window, "AdminRightsValuesText").Contains("KakaoTalkUI.exe", StringComparison.Ordinal), "Modern main process name was lost in the status");
+            Check(Find<TextBlock>(window, "ResidualProcessesText").Visibility == Visibility.Collapsed, "Modern main process was listed as a residual");
         });
 
         Verify(missing with
@@ -94,6 +96,7 @@ internal static class ResidualRecoveryUiChecks
         {
             Check(Text(window, "AdminRightsActionText").Contains("트레이 메뉴에서 정상 종료", StringComparison.Ordinal), "Mixed state does not prioritize running KakaoTalk");
             Check(Find<Button>(window, "ResidualCleanupButton").Visibility == Visibility.Collapsed, "Mixed state exposed residual cleanup");
+            Check(!Text(window, "ResidualProcessesText").Contains("KakaoTalkUI.exe", StringComparison.Ordinal), "Modern main process appeared in the helper-only list");
         });
 
         Verify(missing with

@@ -10,6 +10,7 @@ public static class QuickLaunchTests
     public static IReadOnlyList<(string Name, Action Run)> Cases =
     [
         ("Quick launch: inspection defaults off and creates no files", () => Run(InspectionDefaultsOff)),
+        ("Modern install: per-user launch is blocked before intent; machine launch and owned-box stop settle", () => Run(ModernInstallLifecycle)),
         ("Quick launch: one-off approval launches without storing consent", () => Run(OneOffApprovalDoesNotPersist)),
         ("Quick launch: consent survives restart and revocation is append-only", () => Run(ConsentAndAppendOnlyRevocation)),
         ("Quick launch: full profile identity changes invalidate consent", () => Run(ProfileIdentityChangeInvalidatesConsent)),
@@ -47,6 +48,51 @@ public static class QuickLaunchTests
         Assert.Equal(0, fixture.Runner.StartCount);
         Assert.False(Directory.Exists(fixture.ConsentDirectory));
         Assert.False(Directory.EnumerateFiles(fixture.Root, "*.intent.json", SearchOption.AllDirectories).Any());
+    }
+
+    private static async Task ModernInstallLifecycle()
+    {
+        var fixture = new Fixture("modern-kakao-lifecycle");
+        using var controller = fixture.Controller();
+        var oldApproval = (await Enable(controller)).Approval!;
+        var profileBytes = File.ReadAllBytes(fixture.Store.ProfilePath);
+        Directory.CreateDirectory(fixture.Profile.StoragePath);
+        var accountFile = Path.Combine(fixture.Profile.StoragePath, "synthetic-account.dat");
+        File.WriteAllText(accountFile, "existing secondary data");
+        fixture.Runtime.KakaoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Programs", "Kakao", "KakaoTalk", "bin", "KakaoTalkUI.exe");
+        fixture.Runtime.KakaoVersion = "26.10.0.492";
+        var blocked = await controller.InspectAsync();
+        Assert.True(blocked.Kakao.Available && blocked.CurrentConfigurationVerified);
+        Assert.Equal(Readiness.Blocked, blocked.State);
+        Assert.False(blocked.CanLaunch);
+        Assert.Equal(KakaoExecutable.ModernLocationGuidance, blocked.Detail);
+        Assert.Equal(QuickLaunchOutcome.Blocked, (await controller.LaunchSecondaryAsync(oldApproval)).Outcome);
+        Assert.Throws<InvalidOperationException>(() => controller.LaunchAsync().GetAwaiter().GetResult());
+        Assert.Equal(0, fixture.Runner.StartCount);
+        Assert.False(Directory.EnumerateFiles(fixture.JournalDirectory, "*.intent.json").Any());
+
+        fixture.Runtime.KakaoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            "Kakao", "KakaoTalk", "bin", "KakaoTalkUI.exe");
+        var current = await controller.InspectQuickLaunchAsync();
+        Assert.True(current.Snapshot.CanLaunch && current.Approval is not null && !current.ConsentMatches);
+        fixture.EnqueueLaunch(completed: true);
+        Assert.Equal(QuickLaunchOutcome.Launched, (await controller.LaunchSecondaryAsync(current.Approval)).Outcome);
+        var running = await controller.InspectAsync();
+        Assert.Equal(BoxProcessState.KakaoRunning, running.AdminRights!.ProcessState);
+        Assert.True(running.CanStop && !running.CanLaunch);
+
+        // Stop remains scoped to the already verified box even if the host install moves back.
+        fixture.Runtime.KakaoPath = blocked.Kakao.Path!;
+        fixture.Runner.ExpectStop = true;
+        fixture.Runner.Handles.Enqueue(new FakeHandle(new(14002, DateTime.UtcNow.Ticks, fixture.StartExe), true));
+        fixture.Runner.AfterStart = () => fixture.Processes = [];
+        await controller.StopAsync();
+        Assert.Equal(2, fixture.Runner.StartCount);
+        Assert.Equal(2, Directory.GetFiles(fixture.JournalDirectory, "*.completed.json").Length);
+        Assert.False((await controller.InspectAsync()).CanLaunch);
+        Assert.SequenceEqual(profileBytes, File.ReadAllBytes(fixture.Store.ProfilePath));
+        Assert.Equal("existing secondary data", File.ReadAllText(accountFile));
     }
 
     private static async Task OneOffApprovalDoesNotPersist()
@@ -427,7 +473,7 @@ public static class QuickLaunchTests
         public string ConsentDirectory => Path.Combine(Root, "quick-launch-consent");
         public string JournalDirectory => Path.Combine(Root, "command-journal");
         public string StartExe => Path.Combine(Root, "Start.exe");
-        public BoxProcess Process() => new(14001, "KakaoTalk.exe", Profile.UserSid, 1);
+        public BoxProcess Process() => new(14001, Path.GetFileName(Runtime.KakaoPath), Profile.UserSid, 1);
         public ConfigurationLayers Configuration()
         {
             var box = IsolationPolicy.Expected(Profile);
@@ -482,6 +528,7 @@ public static class QuickLaunchTests
     {
         private int count;
         public int StartCount => Volatile.Read(ref count);
+        public bool ExpectStop { get; set; }
         public Queue<FakeHandle> Handles { get; } = new();
         public Action? AfterStart { get; set; }
         public ISidetalkCommandHandle Start(ProcessStartInfo command)
@@ -489,8 +536,8 @@ public static class QuickLaunchTests
             Interlocked.Increment(ref count);
             Assert.False(command.UseShellExecute);
             Assert.Equal(string.Empty, command.Arguments);
-            Assert.SequenceEqual(SandboxieCommands.Launch(fixture.StartExe, fixture.Profile.BoxName, fixture.Runtime.KakaoPath).ArgumentList, command.ArgumentList);
-            Assert.True(Directory.GetFiles(fixture.JournalDirectory, "*.intent.json").Length == 1, "Durable intent must precede fake process creation.");
+            Assert.SequenceEqual(new[] { "/silent", "/box:" + fixture.Profile.BoxName, ExpectStop ? "/terminate" : fixture.Runtime.KakaoPath }, command.ArgumentList);
+            Assert.Equal(StartCount, Directory.GetFiles(fixture.JournalDirectory, "*.intent.json").Length);
             var handle = Handles.Dequeue();
             AfterStart?.Invoke();
             return handle;

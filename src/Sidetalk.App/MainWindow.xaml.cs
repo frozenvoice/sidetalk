@@ -409,7 +409,7 @@ public partial class MainWindow : Window
         StoragePathText.Text = DisplayValue(snapshot.StoragePath);
         ProcessIdsText.Text = snapshot.BoxProcessIds.Count > 0
             ? $"{snapshot.BoxProcessIds.Count}개 · PID {string.Join(", ", snapshot.BoxProcessIds)}"
-            : snapshot.State == Readiness.Ready ? "없음" : "프로세스 상태 미확인";
+            : snapshot.ProcessPolicy == ProcessPolicyStatus.NoProcesses || snapshot.State == Readiness.Ready ? "없음" : "프로세스 상태 미확인";
         CheckedAtText.Text = snapshot.CheckedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
 
         ApplyDependency(KakaoAvailabilityText, KakaoInfoText, snapshot.Kakao);

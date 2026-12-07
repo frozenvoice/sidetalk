@@ -239,7 +239,7 @@ public sealed class CommandLifecycle : IDisposable
     }
 
     private static bool IsKakao(BoxProcess process) =>
-        process.ImageName.Equals("KakaoTalk.exe", StringComparison.OrdinalIgnoreCase);
+        KakaoExecutable.IsMainImageName(process.ImageName);
 
     private static CommandExitState ReadExit(ISidetalkCommandHandle handle, out int? exitCode)
     {

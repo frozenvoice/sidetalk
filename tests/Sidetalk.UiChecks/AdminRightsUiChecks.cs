@@ -24,6 +24,17 @@ internal static class AdminRightsUiChecks
                 Check(Find<TextBlock>(window, "AdminRightsActionText").Visibility == Visibility.Collapsed, "Expected restriction retained repair warning");
                 Check(Text(window, "AdminRightsSummaryText").Contains("과거 업데이트 완료", StringComparison.Ordinal), "Expected setting claimed past update completion");
             });
+        Verify(baseline with { State = Readiness.Blocked, CanLaunch = false, CanStop = false,
+            Title = "카카오톡 설치 위치를 확인해주세요", Detail = KakaoExecutable.ModernLocationGuidance,
+            ProcessPolicy = ProcessPolicyStatus.NoProcesses, BoxProcessIds = [],
+            Kakao = baseline.Kakao with { Path = @"C:\Users\Example\AppData\Local\Programs\Kakao\KakaoTalk\bin\KakaoTalkUI.exe",
+                Version = "26.10.0.492", Available = true, Condition = DependencyCondition.Verified } }, healthy,
+            "user-install", output, window =>
+        {
+            Check(Text(window, "StatusDetailText").Contains("Program Files", StringComparison.Ordinal), "Missing supported-location guidance");
+            Check(Text(window, "KakaoSummaryText").Contains("26.10.0.492", StringComparison.Ordinal), "Signed user installation lost its version");
+            Check(Text(window, "ProcessIdsText") == "없음", "A verified empty box was shown as unknown");
+        });
         Verify(disabled, plan, "repair", output, window =>
         {
             Check(Find<CheckBox>(window, "AutomaticRecoveryCheckBox").Visibility == Visibility.Collapsed &&
@@ -53,15 +64,15 @@ internal static class AdminRightsUiChecks
             Check(!Text(window, "AdminRightsActionText").Contains("없음을 확인", StringComparison.Ordinal), "Unknown process state claims no processes");
             Check(!Find<Button>(window, "PrepareRecoveryButton").IsEnabled, "Unknown process state enables repair");
         });
-        var physicalPath = @"C:\Synthetic-SIDETALK\program\KakaoTalk.exe";
+        var physicalPath = @"C:\Synthetic-SIDETALK\program\KakaoTalkUI.exe";
         Verify(baseline with { State = Readiness.RunningUnverified, CanLaunch = false, CanStop = true,
             AdminRights = new(["y"], ["y"], AdminRightsCondition.Expected, true, [10001], null,
-                [new(10001, "KakaoTalk.exe", physicalPath, 1, ProgramPhysicalResolution.VerifiedBoxCopy,
+                [new(10001, "KakaoTalkUI.exe", physicalPath, 1, ProgramPhysicalResolution.VerifiedBoxCopy,
                     new(physicalPath, "26.7.0", true, null) { PhysicalPathVerified = true }, true, null)]) }, healthy,
             "version-difference", output, window =>
         {
             Check(Text(window, "KakaoUpdateEvidenceText").Contains("버전 차이를 확인", StringComparison.Ordinal), "Verified file difference is hidden");
-            Check(Text(window, "KakaoUpdateEvidenceText").Contains("보존 폴더로 옮길 수 있습니다", StringComparison.Ordinal), "The verified difference does not point to the supported fix");
+            Check(!Text(window, "KakaoUpdateEvidenceText").Contains("옮길 수 있습니다", StringComparison.Ordinal), "Version difference alone offered a move for the new layout");
         });
         Verify(disabled with { AdminRights = new(["y", "n"], ["y", "n"], AdminRightsCondition.Unrecognized, true, [], null, []) },
             healthy, "unrecognized", output, window =>
@@ -69,7 +80,7 @@ internal static class AdminRightsUiChecks
             Check(Text(window, "AdminRightsSummaryText").Contains("덮어쓰지 않습니다", StringComparison.Ordinal), "Unreviewed restriction is described as repairable");
             Check(!Text(window, "AdminRightsSummaryText").Contains("n으로 변경", StringComparison.Ordinal), "Duplicate value falsely identified as user change to n");
         });
-        Console.WriteLine("Admin-rights WPF checks: 6 synthetic presentation scenarios passed; render/controller writes=0.");
+        Console.WriteLine("Admin-rights WPF checks: 7 synthetic presentation scenarios passed; render/controller writes=0.");
     }
 
     private static void Verify(AppSnapshot snapshot, SetupRecoveryPlan plan, string name, string output, Action<MainWindow> assertion)
