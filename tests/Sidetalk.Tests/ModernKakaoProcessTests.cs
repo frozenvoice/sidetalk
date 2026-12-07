@@ -60,6 +60,22 @@ internal static class ModernKakaoProcessTests
         var stopCommand = SandboxieCommands.Stop(@"C:\Synthetic-Sandboxie\Start.exe", profile.BoxName);
         Assert.SequenceEqual(new[] { "/silent", "/box:" + profile.BoxName, "/terminate" }, stopCommand.ArgumentList);
         Assert.Throws<ArgumentException>(() => SandboxieCommands.Stop(@"C:\Synthetic-Sandboxie\Start.exe", "DefaultBox"));
+        var cached = SandboxieCommands.LaunchFromCache(@"C:\Sandboxie-Plus\Start.exe", profile.BoxName, "26.10.0.492");
+        Assert.Equal(@"C:\Sandboxie-Plus", cached.WorkingDirectory);
+        Assert.Equal(KakaoProgramCache.ExecutablePath("26.10.0.492"), cached.ArgumentList.Last());
+        var storage = TestContext.CreateRunDirectory("program-cache-shadow");
+        var common = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+        var program = Path.Combine(common, "SIDETALK-test-cache", "reviewed", "bin", KakaoExecutable.ModernName);
+        SidetalkRuntime.RequireUnshadowedProgram(storage, program);
+        foreach (var mapped in new[] {
+            Path.Combine(storage, "user", "all", "SIDETALK-test-cache", "reviewed"),
+            Path.Combine(storage, "drive", common[..1], common[3..], "SIDETALK-test-cache", "reviewed") })
+        {
+            Directory.CreateDirectory(mapped);
+            Assert.Throws<InvalidDataException>(() => SidetalkRuntime.RequireUnshadowedProgram(storage, program));
+            Assert.True(Directory.Exists(mapped));
+            Directory.Delete(mapped);
+        }
         foreach (var root in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
         {
             var path = Path.Combine(Environment.GetFolderPath(root), "Kakao", "KakaoTalk", "bin", KakaoExecutable.ModernName);
@@ -73,7 +89,7 @@ internal static class ModernKakaoProcessTests
         })
         {
             var error = Assert.Throws<InvalidDataException>(() => SandboxieCommands.Launch(@"C:\Synthetic-Sandboxie\Start.exe", profile.BoxName, unsupported));
-            Assert.Equal(KakaoExecutable.ModernLocationGuidance, error.Message);
+            Assert.Equal(KakaoExecutable.UnsupportedLaunchPath, error.Message);
         }
         var unknown = new BoxProcess(2001, "KakaoTalkUI.exe", "foreign", 1);
         var unknownObservation = new AdminRightsObservation(["n"], ["n"], AdminRightsCondition.Disabled, true,

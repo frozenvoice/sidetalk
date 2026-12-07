@@ -186,6 +186,8 @@ public sealed partial class SidetalkController
             writer.WritePropertyName("Profile");
             JsonSerializer.Serialize(writer, profile);
             WriteInstallation(writer, "Kakao", kakao);
+            if (KakaoExecutable.IsUserInstallation(kakao.Path) && KakaoProgramPayload.ForVersion(kakao.Version) is { } payload)
+                writer.WriteString("KakaoProgramFiles", payload.Fingerprint);
             WriteInstallation(writer, "Sandboxie", sandboxie);
             WriteLayer(writer, "ExplicitBox", configuration.ExplicitBox);
             WriteLayer(writer, "EffectiveBox", configuration.EffectiveBox);

@@ -10,6 +10,8 @@ public interface ISidetalkRuntime
     void RequireHost();
     ISidetalkRuntimeSession Open(DependencyInfo sandboxie);
     void VerifyCommandFiles(string startExe, string kakaoExe);
+    void PrepareUserProgram(BoxProfile profile, DependencyInfo host) =>
+        throw new InvalidOperationException("사용자별 카카오톡 프로그램 파일을 준비할 수 없습니다.");
     // Existing fake runtimes never fall through to native file inspection.
     StaleProgramCopyScan? ReadStaleProgramCopy(BoxProfile profile, DependencyInfo hostKakao) => null;
 }
@@ -49,6 +51,37 @@ public sealed class SidetalkRuntime : ISidetalkRuntime
     {
         RuntimeVerifier.RequireComponent(startExe);
         _ = KakaoExecutable.ReadVerifiedIdentity(kakaoExe);
+    }
+
+    public void PrepareUserProgram(BoxProfile profile, DependencyInfo host)
+    {
+        if (!host.Available || !KakaoExecutable.IsUserInstallation(host.Path))
+            throw new InvalidDataException(KakaoExecutable.UnsupportedLaunchPath);
+        var executable = KakaoProgramCache.Prepare(host.Path!, host.Version);
+        if (!string.Equals(executable, KakaoProgramCache.ExecutablePath(host.Version), StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException(KakaoExecutable.UnsupportedLaunchPath);
+        RequireUnshadowedProgram(profile.StoragePath, executable);
+    }
+
+    // Check only the cache's program subtree in Sandboxie's all-users and drive layouts.
+    // A virtual copy would take precedence over the verified host-side bytes.
+    internal static void RequireUnshadowedProgram(string storagePath, string executable)
+    {
+        var programRoot = Path.GetDirectoryName(Path.GetDirectoryName(executable))!;
+        var common = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+        var relative = Path.GetRelativePath(common, programRoot);
+        if (relative == "." || relative.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(relative))
+            throw new InvalidDataException(KakaoExecutable.UnsupportedLaunchPath);
+        foreach (var candidate in new[] {
+            Path.Combine(storagePath, "user", "all", relative),
+            Path.Combine(storagePath, "drive", programRoot[..1], programRoot[3..]) })
+        {
+            ProfileStore.RejectReparseAncestors(candidate);
+            try { _ = File.GetAttributes(candidate); }
+            catch (FileNotFoundException) { continue; }
+            catch (DirectoryNotFoundException) { continue; }
+            throw new InvalidDataException("전용 환경에 실행용 프로그램 폴더의 사본이 있어 파일을 검증할 수 없습니다. 기존 파일을 보존하고 실행을 중단했습니다.");
+        }
     }
     // Signature verification reads the whole executable; inspection runs every few seconds.
     private (string Key, ProgramFileIdentity Identity)? programFileCache;

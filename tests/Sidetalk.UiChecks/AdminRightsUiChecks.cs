@@ -24,14 +24,14 @@ internal static class AdminRightsUiChecks
                 Check(Find<TextBlock>(window, "AdminRightsActionText").Visibility == Visibility.Collapsed, "Expected restriction retained repair warning");
                 Check(Text(window, "AdminRightsSummaryText").Contains("과거 업데이트 완료", StringComparison.Ordinal), "Expected setting claimed past update completion");
             });
-        Verify(baseline with { State = Readiness.Blocked, CanLaunch = false, CanStop = false,
-            Title = "카카오톡 설치 위치를 확인해주세요", Detail = KakaoExecutable.ModernLocationGuidance,
+        Verify(baseline with { State = Readiness.Ready, CanLaunch = true, CanStop = false,
+            Title = "보조 카카오톡 실행 준비", Detail = KakaoExecutable.UserInstallGuidance,
             ProcessPolicy = ProcessPolicyStatus.NoProcesses, BoxProcessIds = [],
             Kakao = baseline.Kakao with { Path = @"C:\Users\Example\AppData\Local\Programs\Kakao\KakaoTalk\bin\KakaoTalkUI.exe",
                 Version = "26.10.0.492", Available = true, Condition = DependencyCondition.Verified } }, healthy,
             "user-install", output, window =>
         {
-            Check(Text(window, "StatusDetailText").Contains("Program Files", StringComparison.Ordinal), "Missing supported-location guidance");
+            Check(Text(window, "StatusDetailText").Contains("프로그램 파일만", StringComparison.Ordinal), "Missing program preparation guidance");
             Check(Text(window, "KakaoSummaryText").Contains("26.10.0.492", StringComparison.Ordinal), "Signed user installation lost its version");
             Check(Text(window, "ProcessIdsText") == "없음", "A verified empty box was shown as unknown");
         });

@@ -193,16 +193,20 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
                     checks, processes);
             }
             processPolicy = ProcessPolicyStatus.NoProcesses;
-            // Location limits launch, not the observation or stop of an already owned process.
+            var userInstall = KakaoExecutable.IsUserInstallation(kakao.Path);
             if (string.Equals(Path.GetFileName(kakao.Path), KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
-                !KakaoExecutable.IsMachineModernPath(kakao.Path!))
-                return Snapshot(Readiness.Blocked, "카카오톡 설치 위치를 확인해주세요", KakaoExecutable.ModernLocationGuidance, checks, []);
+                !userInstall && !KakaoExecutable.IsMachineModernPath(kakao.Path!))
+                return Snapshot(Readiness.Blocked, "카카오톡 설치 위치를 확인해주세요", KakaoExecutable.UnsupportedLaunchPath, checks, []);
+            if (userInstall && KakaoProgramPayload.ForVersion(kakao.Version) is null)
+                return Snapshot(Readiness.Blocked, "이 카카오톡 버전은 검토가 필요해요",
+                    $"사용자별 설치 버전 {kakao.Version}에 대응하는 공식 프로그램 파일 목록이 없습니다. 기존 보조 환경은 유지됩니다.", checks, []);
             // Current policy, ownership and command evidence determine execution.
             // Optional recurrence prevention and shared-INI repair permissions are
             // inspected separately; unfinished mutation evidence is checked above.
             return Snapshot(Readiness.Ready,
                 lifecycle.Outcome == CommandLifecycleOutcome.LaunchFailed ? "보조 카카오톡을 실행하지 못했어요" : "보조 카카오톡 실행 준비",
-                lifecycle.Action is not null ? lifecycle.Message : "현재 설정을 확인했고 전용 환경이 비어 있습니다. 새 실행 전 설정을 다시 검사합니다.",
+                lifecycle.Action is not null ? lifecycle.Message : userInstall ? KakaoExecutable.UserInstallGuidance :
+                    "현재 설정을 확인했고 전용 환경이 비어 있습니다. 새 실행 전 설정을 다시 검사합니다.",
                 checks, [], canLaunch: true);
         }
         catch (Exception ex)
@@ -324,6 +328,13 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
             cancellationToken.ThrowIfCancellationRequested();
             var startExe = Path.Combine(Path.GetDirectoryName(snapshot.Sandboxie.Path!)!, "Start.exe");
             runtime.VerifyCommandFiles(startExe, snapshot.Kakao.Path!);
+            var useCache = launch && KakaoExecutable.IsUserInstallation(snapshot.Kakao.Path);
+            if (useCache)
+            {
+                if (quickLaunch is not null) RequireQuickLaunchPermission(quickLaunch, snapshot, initial.Approval);
+                cancellationToken.ThrowIfCancellationRequested();
+                await Task.Run(() => runtime.PrepareUserProgram(profile, snapshot.Kakao), cancellationToken);
+            }
             cancellationToken.ThrowIfCancellationRequested();
             var final = await Task.Run(() => InspectForExecution(quickLaunch));
             var verified = final.Snapshot;
@@ -336,7 +347,9 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
                 throw new InvalidDataException("명령을 준비하는 동안 프로필, 설치 경로 또는 카카오톡 버전이 바뀌었습니다.");
             if (quickLaunch is not null) RequireQuickLaunchPermission(quickLaunch, verified, final.Approval);
             var action = launch ? SidetalkCommandAction.Launch : SidetalkCommandAction.Stop;
-            var command = launch ? SandboxieCommands.Launch(startExe, profile.BoxName, snapshot.Kakao.Path!) : SandboxieCommands.Stop(startExe, profile.BoxName);
+            var command = !launch ? SandboxieCommands.Stop(startExe, profile.BoxName) :
+                useCache ? SandboxieCommands.LaunchFromCache(startExe, profile.BoxName, verified.Kakao.Version) :
+                SandboxieCommands.Launch(startExe, profile.BoxName, verified.Kakao.Path!);
 
             // The durable intent exists before ANY process creation. A crash at this point
             // leaves a recoverable uncertain operation, never an apparently idle launcher.

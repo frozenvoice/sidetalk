@@ -6,7 +6,9 @@
 
 새 카카오톡의 주 실행 파일은 `KakaoTalkUI.exe`입니다. SIDETALK는 `Program Files\Kakao\KakaoTalk\bin` 또는 `Program Files (x86)\Kakao\KakaoTalk\bin`에 공식 설치된 파일의 경로와 Kakao 서명을 확인한 뒤 기존 전용 환경에서 실행합니다. 이전 `KakaoTalk.exe` 설치도 지원합니다.
 
-`%LOCALAPPDATA%\Programs\Kakao\KakaoTalk\bin`에만 설치되어 있으면 서명과 버전은 표시하지만 보조 실행은 차단됩니다. 기존 격리 규칙이 사용자 폴더를 숨기기 때문입니다. 새 설치본을 두 위치에서 찾으면 Program Files 설치본을 우선합니다. 전용 프로필이나 보조 계정 데이터를 다시 만들 필요는 없습니다.
+`%LOCALAPPDATA%\Programs\Kakao\KakaoTalk\bin`의 공식 사용자별 설치도 지원합니다. 현재 검토된 버전은 **26.10.0.492**입니다. **보조 카카오톡 실행**을 누르면 공식 설치 파일에서 확인한 목록과 SHA-256이 일치하는 프로그램 파일만 ProgramData의 사용자별 실행 폴더에 준비합니다. 상태 조회와 진단은 이 폴더에 쓰지 않습니다. 두 설치 위치가 모두 확인되면 Program Files 설치본을 우선합니다.
+
+보조 계정은 기존 전용 상자와 저장 경로를 그대로 사용합니다. 새 버전의 파일 목록이 없거나 설치 파일 내용이 달라졌으면 실행 전에 이유를 표시합니다. 카카오톡을 재설치하거나 보조 계정을 초기화할 필요는 없습니다.
 
 ## 앱에서 한 번 승인
 

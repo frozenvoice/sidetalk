@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework></PropertyGroup>
   <ItemGroup><EmbeddedResource Include="BuiltinTemplateHashes.json" /><EmbeddedResource Include="SandboxieDefaults.json" /><EmbeddedResource Include="RecoveryTemplates.json" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="KakaoProgramPayload.26.10.0.492.json" LogicalName="Sidetalk.Core.KakaoProgramPayload.26.10.0.492.json" />
+  </ItemGroup>
 </Project>

@@ -10,7 +10,7 @@ public static class QuickLaunchTests
     public static IReadOnlyList<(string Name, Action Run)> Cases =
     [
         ("Quick launch: inspection defaults off and creates no files", () => Run(InspectionDefaultsOff)),
-        ("Modern install: per-user launch is blocked before intent; machine launch and owned-box stop settle", () => Run(ModernInstallLifecycle)),
+        ("Modern install: approved user program preparation, verified box launch and stop", () => Run(ModernInstallLifecycle)),
         ("Quick launch: one-off approval launches without storing consent", () => Run(OneOffApprovalDoesNotPersist)),
         ("Quick launch: consent survives restart and revocation is append-only", () => Run(ConsentAndAppendOnlyRevocation)),
         ("Quick launch: full profile identity changes invalidate consent", () => Run(ProfileIdentityChangeInvalidatesConsent)),
@@ -59,36 +59,43 @@ public static class QuickLaunchTests
         Directory.CreateDirectory(fixture.Profile.StoragePath);
         var accountFile = Path.Combine(fixture.Profile.StoragePath, "synthetic-account.dat");
         File.WriteAllText(accountFile, "existing secondary data");
-        fixture.Runtime.KakaoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        fixture.Runtime.KakaoPath = Path.Combine(HostProfileContext.LocalApplicationData(),
             "Programs", "Kakao", "KakaoTalk", "bin", "KakaoTalkUI.exe");
-        fixture.Runtime.KakaoVersion = "26.10.0.492";
+        fixture.Runtime.KakaoVersion = "99.0.0.0";
         var blocked = await controller.InspectAsync();
         Assert.True(blocked.Kakao.Available && blocked.CurrentConfigurationVerified);
         Assert.Equal(Readiness.Blocked, blocked.State);
         Assert.False(blocked.CanLaunch);
-        Assert.Equal(KakaoExecutable.ModernLocationGuidance, blocked.Detail);
+        Assert.Contains("버전", blocked.Detail);
         Assert.Equal(QuickLaunchOutcome.Blocked, (await controller.LaunchSecondaryAsync(oldApproval)).Outcome);
         Assert.Throws<InvalidOperationException>(() => controller.LaunchAsync().GetAwaiter().GetResult());
         Assert.Equal(0, fixture.Runner.StartCount);
         Assert.False(Directory.EnumerateFiles(fixture.JournalDirectory, "*.intent.json").Any());
 
-        fixture.Runtime.KakaoPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-            "Kakao", "KakaoTalk", "bin", "KakaoTalkUI.exe");
+        fixture.Runtime.KakaoVersion = "26.10.0.492";
         var current = await controller.InspectQuickLaunchAsync();
         Assert.True(current.Snapshot.CanLaunch && current.Approval is not null && !current.ConsentMatches);
+        Assert.Equal(QuickLaunchOutcome.ConfirmationRequired, (await controller.LaunchSecondaryAsync(oldApproval)).Outcome);
+        Assert.Equal(0, fixture.Runtime.Preparations);
+        fixture.Runtime.FailPrepare = true;
+        Assert.Throws<InvalidDataException>(() => controller.LaunchAsync().GetAwaiter().GetResult());
+        Assert.False(Directory.EnumerateFiles(fixture.JournalDirectory, "*.intent.json").Any());
+        fixture.Runtime.FailPrepare = false;
+        fixture.Runner.ExpectedLaunchPath = KakaoProgramCache.ExecutablePath(fixture.Runtime.KakaoVersion);
         fixture.EnqueueLaunch(completed: true);
         Assert.Equal(QuickLaunchOutcome.Launched, (await controller.LaunchSecondaryAsync(current.Approval)).Outcome);
         var running = await controller.InspectAsync();
         Assert.Equal(BoxProcessState.KakaoRunning, running.AdminRights!.ProcessState);
         Assert.True(running.CanStop && !running.CanLaunch);
 
-        // Stop remains scoped to the already verified box even if the host install moves back.
-        fixture.Runtime.KakaoPath = blocked.Kakao.Path!;
+        // A later unreviewed host version cannot prevent stopping the already verified box.
+        fixture.Runtime.KakaoVersion = "99.0.0.0";
         fixture.Runner.ExpectStop = true;
         fixture.Runner.Handles.Enqueue(new FakeHandle(new(14002, DateTime.UtcNow.Ticks, fixture.StartExe), true));
         fixture.Runner.AfterStart = () => fixture.Processes = [];
         await controller.StopAsync();
         Assert.Equal(2, fixture.Runner.StartCount);
+        Assert.Equal(2, fixture.Runtime.Preparations);
         Assert.Equal(2, Directory.GetFiles(fixture.JournalDirectory, "*.completed.json").Length);
         Assert.False((await controller.InspectAsync()).CanLaunch);
         Assert.SequenceEqual(profileBytes, File.ReadAllBytes(fixture.Store.ProfilePath));
@@ -499,6 +506,15 @@ public static class QuickLaunchTests
         public Action? AfterVerify { get; set; }
         public Func<ConfigurationLayers>? ConfigurationOverride { get; set; }
         public int VerifyCount { get; private set; }
+        public int Preparations { get; private set; }
+        public bool FailPrepare { get; set; }
+        public void PrepareUserProgram(BoxProfile profile, DependencyInfo host)
+        {
+            Assert.Equal(fixture.Profile, profile);
+            Assert.Equal(KakaoPath, host.Path);
+            Preparations++;
+            if (FailPrepare) throw new InvalidDataException("Unverified synthetic program files.");
+        }
         public DependencyInfo Kakao() => new("공식 카카오톡", KakaoPath, KakaoVersion, "synthetic", true);
         public DependencyInfo Sandboxie() => new("Sandboxie Plus", Path.Combine(fixture.Root, "SandMan.exe"), "1.18.4", "synthetic", true);
         public void RequireHost() { }
@@ -529,6 +545,7 @@ public static class QuickLaunchTests
         private int count;
         public int StartCount => Volatile.Read(ref count);
         public bool ExpectStop { get; set; }
+        public string? ExpectedLaunchPath { get; set; }
         public Queue<FakeHandle> Handles { get; } = new();
         public Action? AfterStart { get; set; }
         public ISidetalkCommandHandle Start(ProcessStartInfo command)
@@ -536,7 +553,7 @@ public static class QuickLaunchTests
             Interlocked.Increment(ref count);
             Assert.False(command.UseShellExecute);
             Assert.Equal(string.Empty, command.Arguments);
-            Assert.SequenceEqual(new[] { "/silent", "/box:" + fixture.Profile.BoxName, ExpectStop ? "/terminate" : fixture.Runtime.KakaoPath }, command.ArgumentList);
+            Assert.SequenceEqual(new[] { "/silent", "/box:" + fixture.Profile.BoxName, ExpectStop ? "/terminate" : ExpectedLaunchPath ?? fixture.Runtime.KakaoPath }, command.ArgumentList);
             Assert.Equal(StartCount, Directory.GetFiles(fixture.JournalDirectory, "*.intent.json").Length);
             var handle = Handles.Dequeue();
             AfterStart?.Invoke();

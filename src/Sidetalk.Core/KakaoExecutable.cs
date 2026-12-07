@@ -5,7 +5,8 @@ public static class KakaoExecutable
 {
     public const string LegacyName = "KakaoTalk.exe";
     public const string ModernName = "KakaoTalkUI.exe";
-    public const string ModernLocationGuidance = "전용 환경은 사용자 폴더의 파일을 숨기므로 이 위치에서 보조 카카오톡을 실행할 수 없습니다. 보조 실행에는 Program Files 또는 Program Files (x86)에 설치된 공식 카카오톡이 필요합니다. 기존 보조 계정의 전용 환경과 저장 공간은 그대로 사용합니다.";
+    public const string UserInstallGuidance = "실행하면 공식 설치본과 일치하는 프로그램 파일만 별도 폴더에 준비합니다. 보조 계정은 기존 전용 환경과 저장 공간을 그대로 사용합니다.";
+    internal const string UnsupportedLaunchPath = "확인된 카카오톡 실행 경로가 아닙니다.";
 
     public static bool IsMainImageName(string? name) =>
         string.Equals(name, LegacyName, StringComparison.OrdinalIgnoreCase) ||
@@ -15,6 +16,10 @@ public static class KakaoExecutable
         new[] { programFiles, programFilesX86, Path.Combine(local, "Programs") }
             .Select(root => Path.Combine(root, "Kakao", "KakaoTalk", "bin", ModernName))
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+
+    internal static bool IsUserInstallation(string? path) =>
+        string.Equals(Path.GetFileName(path), ModernName, StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(path, Path.Combine(HostProfileContext.LocalApplicationData(), "Programs", "Kakao", "KakaoTalk", "bin", ModernName), StringComparison.OrdinalIgnoreCase);
 
     internal static bool IsSupportedPath(string path, IReadOnlyList<string> modernPaths)
     {

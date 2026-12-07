@@ -55,7 +55,7 @@ internal static class WindowsEvidenceFile
         finally { Marshal.FreeHGlobal(information); }
     }
 
-    private static void RequireActualPath(SafeFileHandle handle, string expected)
+    internal static void RequireActualPath(SafeFileHandle handle, string expected)
     {
         var path = new StringBuilder(32768);
         var length = GetFinalPathNameByHandle(handle, path, (uint)path.Capacity, 0);
