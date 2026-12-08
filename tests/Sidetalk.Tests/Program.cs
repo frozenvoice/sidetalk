@@ -19,6 +19,8 @@ internal static class Program
         var tests = new (string Name, Action Run)[]
         {
             ("Kakao installation: exact modern layouts, signed candidate and legacy fallback", KakaoInstallationTests.Run),
+            ("Kakao user installation: program manifest and exact staged files", KakaoProgramPayloadTests.Run),
+            ("Kakao user installation: protected program cache and atomic publication", KakaoProgramCacheTests.Run),
             ("Kakao lifecycle: both main images, boxed launch, residual and verified stop", ModernKakaoProcessTests.Run),
             ("ProfileStore creates and reloads the same profile", ProfileStoreCreatesAndReloads),
             ("ProfileStore refuses to recreate a corrupt profile", CorruptProfileRefusesRecreation),

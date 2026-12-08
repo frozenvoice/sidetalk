@@ -12,9 +12,18 @@ public static class SandboxieCommands
             throw new ArgumentException("공식 카카오톡의 절대 경로가 필요합니다.");
         if (Path.GetFileName(kakaoExe).Equals(KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
             !KakaoExecutable.IsMachineModernPath(kakaoExe))
-            throw new InvalidDataException(KakaoExecutable.ModernLocationGuidance);
+            throw new InvalidDataException(KakaoExecutable.UnsupportedLaunchPath);
         command.ArgumentList.Add(kakaoExe);
         command.WorkingDirectory = Path.GetDirectoryName(kakaoExe)!;
+        return command;
+    }
+
+    internal static ProcessStartInfo LaunchFromCache(string startExe, string boxName, string version)
+    {
+        // Start 1.18.4 forwards its working directory as an /env value limited to 128 characters.
+        // Keep the verified Sandboxie directory; the absolute program path can be longer.
+        var command = Base(startExe, boxName);
+        command.ArgumentList.Add(KakaoProgramCache.ExecutablePath(version));
         return command;
     }
     public static ProcessStartInfo Stop(string startExe, string boxName)

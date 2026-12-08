@@ -1,0 +1,1681 @@
+{
+  "Version": "26.10.0.492",
+  "InstallerSha256": "75BE4E9CC02201F2D2DACC9EC54AA9CEC085330ACF5AE68CF914176D46815FFA",
+  "Files": [
+    {
+      "Path": "bin\\concrt140.dll",
+      "Length": 321696,
+      "Sha256": "B2FAF3B85B23C840B654E57D5497A0AD31ACD02FB01856CAD4725A1715D5F78E"
+    },
+    {
+      "Path": "bin\\CrashReporter.exe",
+      "Length": 338520,
+      "Sha256": "6E130E1F1C926950D972A25C4EB3164D5E9E5D08CD9739BD17B310D758FCF83B"
+    },
+    {
+      "Path": "bin\\d3dcompiler_47.dll",
+      "Length": 4741488,
+      "Sha256": "A05F99734F7C4822FEFC12B367AF21FD0976ED6608752FB1E1E80B6ECE7ECBBB"
+    },
+    {
+      "Path": "bin\\dxcompiler.dll",
+      "Length": 14316920,
+      "Sha256": "B855EE494C60A5DD0638D4574BC4D728C87FAC5D415B9BE3122058B5ADEFDA77"
+    },
+    {
+      "Path": "bin\\dxil.dll",
+      "Length": 1508432,
+      "Sha256": "E69B838018A1E0025201EDBE9F166D061807CAB2F02221C18C53EA6F5E96F0B5"
+    },
+    {
+      "Path": "bin\\icuuc.dll",
+      "Length": 36864,
+      "Sha256": "6FEBD789FF616DD6398AE2453ADC1E7CCD7BBB6AEE8C623A2638C1C00D51E003"
+    },
+    {
+      "Path": "bin\\KakaoTalkUI.exe",
+      "Length": 61333608,
+      "Sha256": "0E9CFD9388C5E023B1E3844B8E68DE5D4CA923C2A60660B2A2470C0089DBD180"
+    },
+    {
+      "Path": "bin\\licenses\\qt-corresponding-source\\build-info.txt",
+      "Length": 1156,
+      "Sha256": "CBFC87130B92DE145120FEECF0539FA53D8D57AD0F7396CBDD4DA2E464FF5AD9"
+    },
+    {
+      "Path": "bin\\licenses\\qt-corresponding-source\\CMakePresets.json",
+      "Length": 2519,
+      "Sha256": "087DF41BE1D3094B7FDC87503649F1CA65D6CDB9A614103510282F6834FD1A14"
+    },
+    {
+      "Path": "bin\\licenses\\qt-corresponding-source\\custom-triplets\\x64-win-static-md-cache.cmake",
+      "Length": 555,
+      "Sha256": "F5CA34F9924703E26C7D7DD9ECEBE6E308954FD2C0FEAC603D2119D86BB8AF64"
+    },
+    {
+      "Path": "bin\\licenses\\qt-corresponding-source\\vcpkg.json",
+      "Length": 5290,
+      "Sha256": "B9EA18A2B75143A70816D841D60F7E204FF9D2E4968F4C79401EB7EEA9D3A4B2"
+    },
+    {
+      "Path": "bin\\mimalloc-redirect.dll",
+      "Length": 60416,
+      "Sha256": "BC3DFDF51FBC80B88CB62CDB6A6784ECC894164BDD4AE7F3885048D870809491"
+    },
+    {
+      "Path": "bin\\mimalloc.dll",
+      "Length": 188416,
+      "Sha256": "87009C196272DF021F2F6D3BCB0D9E110107538840C3ACE4E1FCBC9D111842FD"
+    },
+    {
+      "Path": "bin\\msvcp140_1.dll",
+      "Length": 35488,
+      "Sha256": "2DD670F874562FBDCA5B022DF1943D70A57BA91FDE559280E3A1DAEBE4DB2380"
+    },
+    {
+      "Path": "bin\\msvcp140_2.dll",
+      "Length": 278608,
+      "Sha256": "1D60DA3AC2B06482912CA852FA7047436E6E474B4CFFFA3BF77F4598CFBF454C"
+    },
+    {
+      "Path": "bin\\msvcp140_atomic_wait.dll",
+      "Length": 48800,
+      "Sha256": "E7963645E0D1DB08E300614D4C5FA7194BD8173E9AB7A5558859E6B232ED3241"
+    },
+    {
+      "Path": "bin\\msvcp140_codecvt_ids.dll",
+      "Length": 31392,
+      "Sha256": "AE8D922B00CDD93E3EBECC37BEB46C800F383EBDEB9F9E5B84E04A72428B6FB3"
+    },
+    {
+      "Path": "bin\\msvcp140.dll",
+      "Length": 553552,
+      "Sha256": "DEF46AA6A8F72F27BAFAC0C43334419486A4D1DCDB6C479A8EF7034B3E1FA4CB"
+    },
+    {
+      "Path": "bin\\qt.conf",
+      "Length": 67,
+      "Sha256": "EEE26B4F66023BF5A1FF89C25B56D81F42625BB8C29EAC7A4DDFB04C20AFB9F7"
+    },
+    {
+      "Path": "bin\\Qt6Concurrent.dll",
+      "Length": 22016,
+      "Sha256": "2090C60902A8FD5E8C0C819531E22657164FE36C8680A7A9DD11056BA92BC261"
+    },
+    {
+      "Path": "bin\\Qt6Core.dll",
+      "Length": 9799168,
+      "Sha256": "11871058796C789DC19DE718FF4C644D0D5541534336644453761576F7DF1A4B"
+    },
+    {
+      "Path": "bin\\Qt6Gui.dll",
+      "Length": 8775680,
+      "Sha256": "6ED1E6A304D4B14BC204349DD02A85D1E969DBEFC40A6211F772A8FE4FD87044"
+    },
+    {
+      "Path": "bin\\Qt6LabsFolderListModel.dll",
+      "Length": 102912,
+      "Sha256": "8B4170CF32B6256B0CA4BC1C16E80AAC443167CD821B1928757AB1896EA82107"
+    },
+    {
+      "Path": "bin\\Qt6LabsPlatform.dll",
+      "Length": 267264,
+      "Sha256": "E997D491738F58E906215701A6BE51887A160E60670C145E7114E126D21F219D"
+    },
+    {
+      "Path": "bin\\Qt6LabsQmlModels.dll",
+      "Length": 183808,
+      "Sha256": "BF55F34B560013DC2618DEDAC037A47AD2386D68B8340B83FFE334ADB58E8D75"
+    },
+    {
+      "Path": "bin\\Qt6Multimedia.dll",
+      "Length": 1198592,
+      "Sha256": "6C7BBCE8E447C3BE2C46FB3B950A92B7AA847102F0FD11A9BE974145D302F3DD"
+    },
+    {
+      "Path": "bin\\Qt6MultimediaQuick.dll",
+      "Length": 272896,
+      "Sha256": "E77C2AB2858872D166209927254DCC56444FB33966CE296B505ACB8D16E4F512"
+    },
+    {
+      "Path": "bin\\Qt6Network.dll",
+      "Length": 6130688,
+      "Sha256": "B35CB8E7405ADBF3EB69C6C81BEF20421EF3500FA4CB6724E8155C0DE830049C"
+    },
+    {
+      "Path": "bin\\Qt6OpenGL.dll",
+      "Length": 1931776,
+      "Sha256": "B2FF4DDABD7A89FF50785F161AB391ACEB27210051AA7F8119EFC368A40128D4"
+    },
+    {
+      "Path": "bin\\Qt6Positioning.dll",
+      "Length": 468480,
+      "Sha256": "214528D1CC7D7AEAB9543D27DFA2C15DB698B4C77BC8ED1B072F43DD9F33BCF9"
+    },
+    {
+      "Path": "bin\\Qt6PrintSupport.dll",
+      "Length": 380928,
+      "Sha256": "EE3E99AFE8DEC47CA9582FD1EDC2899BA1BB0AA1568914D648372C0BF5CE1CDA"
+    },
+    {
+      "Path": "bin\\Qt6Qml.dll",
+      "Length": 4972032,
+      "Sha256": "D8B86C863FB9918415E951152A19313CD47BDA7F33EDED11CBD000FBE5564BEB"
+    },
+    {
+      "Path": "bin\\Qt6QmlCore.dll",
+      "Length": 120320,
+      "Sha256": "BD5BC6267CD53543FCB213932B46F74B0010C3F4D1B99FAF1D57FA40607D89F0"
+    },
+    {
+      "Path": "bin\\Qt6QmlMeta.dll",
+      "Length": 140288,
+      "Sha256": "E39D30E23FC6FE1DB134E8CFEF1AAF4A44228E4F660D4B22390E40106D810371"
+    },
+    {
+      "Path": "bin\\Qt6QmlModels.dll",
+      "Length": 932352,
+      "Sha256": "7C95BAF0E77646BB4DFADE54C8B448B3C166D051FECDA0FC2CC946337D7ACC74"
+    },
+    {
+      "Path": "bin\\Qt6QmlWorkerScript.dll",
+      "Length": 60416,
+      "Sha256": "F7578F0F622249BB9C829BD6A3E5AFB90DE39DA2B94A31969A307336664D1BC0"
+    },
+    {
+      "Path": "bin\\Qt6Quick.dll",
+      "Length": 6170624,
+      "Sha256": "4976A0534B09E095EAF223F80039A5479EF1AF98387C4D922C2716AFC9EDDA71"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2.dll",
+      "Length": 84480,
+      "Sha256": "C23B899BA3E47104732618CDE90C4F7137C61E720E778B006AD53B8E6D9DEEAE"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Basic.dll",
+      "Length": 1731584,
+      "Sha256": "ED4D14640B222E126FD2746E6AFFD26C2CAA6A1BCBEFE3CB08AF7368351C08D5"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2BasicStyleImpl.dll",
+      "Length": 49152,
+      "Sha256": "92D1EEBF45240BC34EB932166FD7BA54B19944116357741A887EC1D56AB32E81"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2FluentWinUI3StyleImpl.dll",
+      "Length": 188928,
+      "Sha256": "BDF8EBF8963FF78EB29E9574C532B7FF77EB7C9E12F4C9D5EEEE8623813C29B1"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Fusion.dll",
+      "Length": 1381376,
+      "Sha256": "0426E546BA05AFDD91E0D070B6B30C9A230DC1C110A2992E5161DA32A00B7D6C"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2FusionStyleImpl.dll",
+      "Length": 148480,
+      "Sha256": "3DE1A18BFD96C377EBA286ACAF15717DD0C7F6DE691BC015C6E41191372C96AB"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Imagine.dll",
+      "Length": 2934784,
+      "Sha256": "106C6AA4590315319ACDB7496ED78E4F772C5E3F798BDF1456833094B7176787"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2ImagineStyleImpl.dll",
+      "Length": 37376,
+      "Sha256": "F7937E09D576829369DB51193D3C38961DFF5A48CCAEEEEF6A786FEF0E6F313E"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Impl.dll",
+      "Length": 267776,
+      "Sha256": "430C4CE93AAE306F7B53CAFC201AF0B6D2462F725A28EAD5DED872D59D962A38"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Material.dll",
+      "Length": 1775104,
+      "Sha256": "D3004FDF8C566417A00815DBE03C4C0261449068B208B8AC613C4A9D0ECFC88B"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2MaterialStyleImpl.dll",
+      "Length": 282112,
+      "Sha256": "1A549767385E4CFADA2AAAEF195F968B1CF3F9FB428BF9362C7B7E52604FF69B"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2Universal.dll",
+      "Length": 1458176,
+      "Sha256": "ADCD0C418EB5BF0B8ACECB67D829677DB43AFF59BF4595C8A64462A4311851F3"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2UniversalStyleImpl.dll",
+      "Length": 97792,
+      "Sha256": "B76181E78F29354A157D338D9C3C2F8CF4F079A50CEE61A345038A9A964A88B4"
+    },
+    {
+      "Path": "bin\\Qt6QuickControls2WindowsStyleImpl.dll",
+      "Length": 38912,
+      "Sha256": "2B14E81626D51D49D28F9DF37B6C2C2E69319F02B48BE8ED364585319C7138E3"
+    },
+    {
+      "Path": "bin\\Qt6QuickDialogs2.dll",
+      "Length": 140800,
+      "Sha256": "47BFE3F1A07F145663DA29FE3CA292750C675747AB1E152ADBAE26E915C87A5E"
+    },
+    {
+      "Path": "bin\\Qt6QuickDialogs2QuickImpl.dll",
+      "Length": 2807296,
+      "Sha256": "98EF0B8B77678307EDFAC480CBE700EF36DBE5D8279A696AF57E1DFD5693AA56"
+    },
+    {
+      "Path": "bin\\Qt6QuickDialogs2Utils.dll",
+      "Length": 33280,
+      "Sha256": "BABAFA11D512EB1F23514F055EAA7A7D766E2164290A35429405AEA3AC255CB6"
+    },
+    {
+      "Path": "bin\\Qt6QuickEffects.dll",
+      "Length": 419840,
+      "Sha256": "D9816DEF71E70645B90B0C02DFAB1377B3BF1F00D562FB51097328A6510EE651"
+    },
+    {
+      "Path": "bin\\Qt6QuickLayouts.dll",
+      "Length": 283648,
+      "Sha256": "A0273C0D523ABC4AEF671B228F6701CE632E567C8CD5F5C369E31B3DD8FE7846"
+    },
+    {
+      "Path": "bin\\Qt6QuickParticles.dll",
+      "Length": 608256,
+      "Sha256": "AAFA87A7977851C6CAFD90A35C12ABC512F7D654D319FF81F0291493A8EB762F"
+    },
+    {
+      "Path": "bin\\Qt6QuickShapes.dll",
+      "Length": 328192,
+      "Sha256": "3775C68A53C27D2CEDF80EDFB0854C6B78701632C57BED470E45458926B7266B"
+    },
+    {
+      "Path": "bin\\Qt6QuickTemplates2.dll",
+      "Length": 1880064,
+      "Sha256": "2BFE7AA5EFAAC467ADB93B3308FE0BFBC8E32ACE6D60994294B90995AB87A282"
+    },
+    {
+      "Path": "bin\\Qt6SerialPort.dll",
+      "Length": 113664,
+      "Sha256": "C10F31E16D789E1FA3E4EA0B8259BE8CA50DB519308CCE8CF77B15D3C29506A3"
+    },
+    {
+      "Path": "bin\\Qt6ShaderTools.dll",
+      "Length": 3725824,
+      "Sha256": "A30F0A03625E7BC407CA87EB7CC116DA5FE905012AADA2270799509832DB1DB1"
+    },
+    {
+      "Path": "bin\\Qt6Svg.dll",
+      "Length": 602624,
+      "Sha256": "693E86BA3D1DEEA7FF193D5E7E36C4AFFCF0D7C198D1807B5A24BDC7515ED0F3"
+    },
+    {
+      "Path": "bin\\Qt6Widgets.dll",
+      "Length": 6103552,
+      "Sha256": "2C8FA8612502B9D1F8003E4DFD17CECD3CE2C4352ECC66AB89B39BE2FD23E142"
+    },
+    {
+      "Path": "bin\\resource\\date\\africa",
+      "Length": 62328,
+      "Sha256": "6DC13F9CEB875ADB23D6C33CD46DA1030E99CFF72A60F9BCA88CF3CB55B962EF"
+    },
+    {
+      "Path": "bin\\resource\\date\\antarctica",
+      "Length": 13318,
+      "Sha256": "D2B051FCF741E392AB0585DA008798BB106A400A4D2114DD84371F9EAB369EBE"
+    },
+    {
+      "Path": "bin\\resource\\date\\asia",
+      "Length": 164809,
+      "Sha256": "9B8094FAD1597FDECBA2E617D843209F3E3FDC8B78BB63AD1A83F87E2C759F5C"
+    },
+    {
+      "Path": "bin\\resource\\date\\australasia",
+      "Length": 92695,
+      "Sha256": "314DDF8712DB31D0CBB2247B50BB6CDF9118E06359DE0A79061CB3EF8649FAF7"
+    },
+    {
+      "Path": "bin\\resource\\date\\backward",
+      "Length": 4737,
+      "Sha256": "41E7666D04631CCCFB95931A5A7B4EECAD5D7B20996548EF9AFF77D4B04F3410"
+    },
+    {
+      "Path": "bin\\resource\\date\\backzone",
+      "Length": 22668,
+      "Sha256": "3CD86A69194ABAB9A2A7CCBC2E3EB2E2514E409409E655185BEB04BDAE7E3D84"
+    },
+    {
+      "Path": "bin\\resource\\date\\calendars",
+      "Length": 5740,
+      "Sha256": "C8722E67A4A90B86ED4ED38FCCC36345DDD12643D4FFF2CCCE641B086DFCA256"
+    },
+    {
+      "Path": "bin\\resource\\date\\checklinks.awk",
+      "Length": 1056,
+      "Sha256": "B7235FFE3F91DF49D2722074CC1CF4523F247DE6314507EA7DF63B93791DA876"
+    },
+    {
+      "Path": "bin\\resource\\date\\checktab.awk",
+      "Length": 4666,
+      "Sha256": "05340C19E3E85DBC6066235D617D7EFD9423CFBC179FF9DD00B31BC2A57643EB"
+    },
+    {
+      "Path": "bin\\resource\\date\\CONTRIBUTING",
+      "Length": 3134,
+      "Sha256": "A2B0613FE227D699A2CEC21135A3076155DA444F2F073D3441DD7B37C7CBF45C"
+    },
+    {
+      "Path": "bin\\resource\\date\\etcetera",
+      "Length": 2847,
+      "Sha256": "69E59570B8767D0C5AA3B331560AAE54BD022AA3460AF1401D246042C2AC51A0"
+    },
+    {
+      "Path": "bin\\resource\\date\\europe",
+      "Length": 176352,
+      "Sha256": "7AF32B547E9D09CCFD7B8A5EB57A77D4EA0E7A83A59641824AF67A9A5D39916A"
+    },
+    {
+      "Path": "bin\\resource\\date\\factory",
+      "Length": 416,
+      "Sha256": "0C28B83B8234DD38B476DE780DCFFA833533EE98C758ABF18196E2DE1A33461B"
+    },
+    {
+      "Path": "bin\\resource\\date\\iso3166.tab",
+      "Length": 4737,
+      "Sha256": "2004B5F4F2DB1C970AB50116CE49F3BCDCC2C787F94EC6BBA2A9CD873BB193A8"
+    },
+    {
+      "Path": "bin\\resource\\date\\leap-seconds.list",
+      "Length": 10922,
+      "Sha256": "889D2AE7278ADE38C7236FA3953402A606CEAA3727A3B6957E782971E3545B0D"
+    },
+    {
+      "Path": "bin\\resource\\date\\leapseconds",
+      "Length": 2637,
+      "Sha256": "019F8BFDDDBE901644E1B41410C83D2AE5D4F4C2803C4A0A31ECD757A13E3680"
+    },
+    {
+      "Path": "bin\\resource\\date\\leapseconds.awk",
+      "Length": 3753,
+      "Sha256": "693533DF55A75CAE19D5EA0F22B85EC134814F6F4D8D30F318BA14018FA68FBB"
+    },
+    {
+      "Path": "bin\\resource\\date\\LICENSE",
+      "Length": 257,
+      "Sha256": "025A35028A91F66B8CB1708B01DF3F31CD6D3320D00EF2AAF835393270841551"
+    },
+    {
+      "Path": "bin\\resource\\date\\NEWS",
+      "Length": 178530,
+      "Sha256": "7F9C8DD623D2AF6E3FCC164D07F0BF44B1F166992FE0DB772C43BD27CD151DB3"
+    },
+    {
+      "Path": "bin\\resource\\date\\northamerica",
+      "Length": 158209,
+      "Sha256": "79B9C7BA36104277979B4EE19304C7CA71E161F60093AF12CE3C09793D47A0A6"
+    },
+    {
+      "Path": "bin\\resource\\date\\pacificnew",
+      "Length": 1278,
+      "Sha256": "133F6B4C5DF88DD85C8A22C7BA06B346DAFDAA0A9C8398D8FC83E1A5DF189751"
+    },
+    {
+      "Path": "bin\\resource\\date\\README",
+      "Length": 2401,
+      "Sha256": "AEBF619049D776DFDFBF01E5AD6602A1CAD15FE0E9E158ACB7CF9183B84991C7"
+    },
+    {
+      "Path": "bin\\resource\\date\\southamerica",
+      "Length": 90294,
+      "Sha256": "66AD27D020AB25525F6B0FDBEC01EC8D43270B7E7A1E8A87DD4E0946334F8841"
+    },
+    {
+      "Path": "bin\\resource\\date\\systemv",
+      "Length": 1633,
+      "Sha256": "07954153541FEA1B6C58A2CFECA30AAD83BD1CB46F60B501409A4EE2CB5CAD18"
+    },
+    {
+      "Path": "bin\\resource\\date\\talktimezonelist.xml",
+      "Length": 32071,
+      "Sha256": "5FF46C56D27221B8A1C5E717421ACC563A6CF18A70A0BF32A1D8500AB0F788C7"
+    },
+    {
+      "Path": "bin\\resource\\date\\theory.html",
+      "Length": 58647,
+      "Sha256": "ABDC552D8273E50BE66FF62CDD89B55E1624BD90BF569067F606C8381894E31A"
+    },
+    {
+      "Path": "bin\\resource\\date\\version",
+      "Length": 7,
+      "Sha256": "C82560B899A7C389908A208D647DAF80992420C5EFCDD046938C28FA4D8C2B34"
+    },
+    {
+      "Path": "bin\\resource\\date\\windowsZones.xml",
+      "Length": 50083,
+      "Sha256": "5F1D1A7D9AF6A9B35F265898B0697E5DA85FC2D1648641084A3DEE701FFF3A0D"
+    },
+    {
+      "Path": "bin\\resource\\date\\yearistype.sh",
+      "Length": 792,
+      "Sha256": "6CA7503FD5273C28C67E013EE96D573DE7ED7B9680CC4FDD47AE44EC2CB8F94C"
+    },
+    {
+      "Path": "bin\\resource\\date\\ziguard.awk",
+      "Length": 3818,
+      "Sha256": "6713A31E21DC3DB7BF6225121B7E8BB0BE98B7AEE2E0AFDC65356896E5A042E1"
+    },
+    {
+      "Path": "bin\\resource\\date\\zishrink.awk",
+      "Length": 8768,
+      "Sha256": "EEF7CF9662700C2523AB0D66FF80B386B24022ECA7AA9F440D705291D01F787F"
+    },
+    {
+      "Path": "bin\\resource\\date\\zone.tab",
+      "Length": 19876,
+      "Sha256": "2B90BB2C895BE883E926EF6BC0FE6B62FDAD7B048BFF2680A8F7D8B949B4474C"
+    },
+    {
+      "Path": "bin\\resource\\date\\zone1970.tab",
+      "Length": 18322,
+      "Sha256": "B0DDB3C89118BD6AF07D53B48B51E9D69FF19968A5ACB9FE0FB49F35A5A46D6A"
+    },
+    {
+      "Path": "bin\\resource\\date\\zoneinfo2tdf.pl",
+      "Length": 1506,
+      "Sha256": "8BC46C8CA6FF76CFE7D368DCD2D4DD7ACAD1A8598DA340DA1900C8953A80D7AD"
+    },
+    {
+      "Path": "bin\\resource\\sound\\face_talk_wait_0.mp3",
+      "Length": 110340,
+      "Sha256": "7883DCE2E49D6B1250F204ABC31CAFDB562E9662522805AFFD7DCAFAA6E5984B"
+    },
+    {
+      "Path": "bin\\resource\\sound\\face_talk_wait_1.mp3",
+      "Length": 167328,
+      "Sha256": "A9681D004A9D9CCD0116F4B0BCC89224866EFD450988B09E27AFEB4AAF2A701C"
+    },
+    {
+      "Path": "bin\\resource\\sound\\group_call_join_test.wav",
+      "Length": 262216,
+      "Sha256": "15081036C245D5A5B9D956EFB4B406C37BEA472F18F5449B9A21D26CFC7226F5"
+    },
+    {
+      "Path": "bin\\resource\\sound\\voice_talk_wait_0.mp3",
+      "Length": 104472,
+      "Sha256": "AF6D6BE19BE9FDCAF2B4EE8A12B56175E3E6228690339606D60AE5B2F4F0DD28"
+    },
+    {
+      "Path": "bin\\resource\\sound\\voice_talk_wait_1.mp3",
+      "Length": 200268,
+      "Sha256": "AE21CE2832E52ACFD813750C7C71C0F5F8E36A74113D2A6D632F23B46D1A10C9"
+    },
+    {
+      "Path": "bin\\vcruntime140_1.dll",
+      "Length": 47264,
+      "Sha256": "E6BFB3662AB4B1969A73441DBE35C96D51441B6BFF8CF1FE7430BD5B246CA605"
+    },
+    {
+      "Path": "bin\\vcruntime140.dll",
+      "Length": 123472,
+      "Sha256": "184146852727A9DB4EEA06178716BEC3CDBB1015C911F6B0F915B184AD7775B2"
+    },
+    {
+      "Path": "Qt6\\plugins\\generic\\qtuiotouchplugin.dll",
+      "Length": 81408,
+      "Sha256": "5AF9AD92E4D60DD158C89F00AE62EBD93CA93157B7AA13CBA07BAC5A8492C58E"
+    },
+    {
+      "Path": "Qt6\\plugins\\iconengines\\qsvgicon.dll",
+      "Length": 54272,
+      "Sha256": "E3535FDA088E27ED65CA8DB8C649A1056746EF6C4F156E2AB13D068BC1E8F817"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qgif.dll",
+      "Length": 34304,
+      "Sha256": "236FE66321C6448275FB2B0A2670C3EAF9D4000F7BB851D84D350D5B346ECF5C"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qicns.dll",
+      "Length": 43008,
+      "Sha256": "FCAE57F54FB0388AE7CA94C2F3C81940B59E11458DF2562D5DC6136B02253734"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qico.dll",
+      "Length": 33792,
+      "Sha256": "3E83DAE7127C986A9D5BBED2B879F8249EC6EFA4A72B896DF3968AE481D5CD31"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qjpeg.dll",
+      "Length": 718336,
+      "Sha256": "01C5E2AFD1D13E8247C3A229277DE620230FBB9C2A58CAF917A08C64BE0C9946"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qsvg.dll",
+      "Length": 26112,
+      "Sha256": "B64A764B2E7D91CAD0D2A75B8622580E2F35C71CDED1CFBEF4969CFB7D48AC1A"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qtga.dll",
+      "Length": 25088,
+      "Sha256": "2B6C46F48DCDC2ABC62F5209C2C1AFBBBE8DC54870FFA86715343812459AFBFF"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qwbmp.dll",
+      "Length": 24064,
+      "Sha256": "F1FD66E4C88BCD5DA6B40C33A24075AE3D72D9A39D4D271F09E02B6E053A7448"
+    },
+    {
+      "Path": "Qt6\\plugins\\imageformats\\qwebp.dll",
+      "Length": 408576,
+      "Sha256": "8373C3B3803B33CE695C968C13EDE8639EAF9D68D7D45C8185B38630BE5C670A"
+    },
+    {
+      "Path": "Qt6\\plugins\\multimedia\\windowsmediaplugin.dll",
+      "Length": 270336,
+      "Sha256": "FB59A422CE046A53A26D57E3CCBA7733F890DF8034ABDC26EF4BC5382DB684AE"
+    },
+    {
+      "Path": "Qt6\\plugins\\networkinformation\\qnetworklistmanager.dll",
+      "Length": 64512,
+      "Sha256": "6D94B10DA19CBD6D0B9A29F1874EAF9E90EB00C20B53E5D6EA0E8826423A35A1"
+    },
+    {
+      "Path": "Qt6\\plugins\\platforms\\qwindows.dll",
+      "Length": 942592,
+      "Sha256": "31B4D114D6AD661895BCE7715F82207D84C60E514C0443662DB88F59B3CC842E"
+    },
+    {
+      "Path": "Qt6\\plugins\\position\\qtposition_nmea.dll",
+      "Length": 68096,
+      "Sha256": "9A338909AD2AF424B5111440B3C6CD6F17CD52617604457CC4BA60956487D81F"
+    },
+    {
+      "Path": "Qt6\\plugins\\position\\qtposition_positionpoll.dll",
+      "Length": 61952,
+      "Sha256": "35AC3951A04663937BDA35C2B0A2DC449BB5C2436282B5FA7AC17168E96BFC92"
+    },
+    {
+      "Path": "Qt6\\plugins\\position\\qtposition_winrt.dll",
+      "Length": 52736,
+      "Sha256": "4B4C74F9F5BB4CD630DCF2A3A2A8564B18F1DDAA9AC679F4CC8BE2D16E93DD17"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_debugger.dll",
+      "Length": 185344,
+      "Sha256": "CB4687EE9E7286F32767651A307A7D9E22B1FF6357A2C93F9E3C907E804CABB7"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_inspector.dll",
+      "Length": 87040,
+      "Sha256": "8B61AEF9B699B8E9DC3AEA7EC22F9D5C4BAD8E589315A879B1EBD403E8C66C0F"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_local.dll",
+      "Length": 26112,
+      "Sha256": "5E2753EBA3C97DC9E95601EEECE1ABE9668AB8D7DC98E2A0CC31B4F2B505607B"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_messages.dll",
+      "Length": 23040,
+      "Sha256": "B72DA78961E54A9B8E25CC0B910F1B0AC7F334CB108F5F918838B330B01C5E5B"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_native.dll",
+      "Length": 35840,
+      "Sha256": "16BBAA81219ED75932D9A156CAC4C41DCDE6B6124107D3DBC56BE720044CE373"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_nativedebugger.dll",
+      "Length": 57856,
+      "Sha256": "94A3B92F0459D26048D42851E54568D69459B35C98EAFD489800D54B485951B4"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_preview.dll",
+      "Length": 175616,
+      "Sha256": "046034FDA0FC5C11D414945F2186E61A75E06F2D5D5261F687928C4E419FF220"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_profiler.dll",
+      "Length": 97792,
+      "Sha256": "BC011809EAEEA6F0FDF57B48679CACB729CD26F5C56C5B154022F2825404951F"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_quickprofiler.dll",
+      "Length": 31232,
+      "Sha256": "68BBCD7305445F36CBFA4F0B3507C3A7979E6F883A2FAA584510E77B86A49D1F"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_server.dll",
+      "Length": 85504,
+      "Sha256": "D48456CBE033C84A0E7BA0E3489AFA27C99489F62F66E28A230DC85F5DF57605"
+    },
+    {
+      "Path": "Qt6\\plugins\\qmltooling\\qmldbg_tcp.dll",
+      "Length": 23552,
+      "Sha256": "B826A8054E7BDD3E1B5F94FDA55D774E658FC19AAEB98B92434BA8CD1F016FEA"
+    },
+    {
+      "Path": "Qt6\\plugins\\styles\\qmodernwindowsstyle.dll",
+      "Length": 217600,
+      "Sha256": "ECA84DC6389283E998AC8878834A6DA831D3D060FF8DB1B6426D678F783C452D"
+    },
+    {
+      "Path": "Qt6\\plugins\\tls\\qcertonlybackend.dll",
+      "Length": 83968,
+      "Sha256": "75B3F019726606B16203963BEA67E11CA704279E297121425069498C5D2726C1"
+    },
+    {
+      "Path": "Qt6\\plugins\\tls\\qschannelbackend.dll",
+      "Length": 236032,
+      "Sha256": "48474265D9436CA82AFA516DF7A1C30C30D53A73C52B8BE6A4191D524BF4D83F"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\ad\\banner\\qmldir",
+      "Length": 392,
+      "Sha256": "3B5979E1B925B74EB748554645481223219A7FCF305872359D1B39F8C23F0F0A"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\ad\\richpop\\qmldir",
+      "Length": 424,
+      "Sha256": "7200F64FE5C3EF262E9AE8EF6CD609A33247749141DBCF22574B9FC91B0C6321"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\addFriend\\qmldir",
+      "Length": 697,
+      "Sha256": "2FDB737BA955D6E6F3B251A85F3713FF2D8493B1ED56A919197BE659FCBDC4D9"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\birthdayFriendList\\qmldir",
+      "Length": 707,
+      "Sha256": "7F96EA6CF46A0458F23438CD3F31CD5C20B3562FC6CB3BE45057774A52B630A9"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\briefingBoard\\qmldir",
+      "Length": 1638,
+      "Sha256": "A90AC7F6A65015D88FCA324F807D2B97F549E9ED2BE9D44EA482FE0A548451EF"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\capture\\qmldir",
+      "Length": 1049,
+      "Sha256": "1E4FAC695CF70469BF562A04C8AE051ADEF21E4BECCEABAB493069729F1579D1"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\channelList\\qmldir",
+      "Length": 511,
+      "Sha256": "3B8EE6772EF41C9237E123AE886813BA20694BE94CE04471F2A8DA77D3980C9E"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\actions\\qmldir",
+      "Length": 215,
+      "Sha256": "2C7174818466E5819E4073DF5B6B589E8BC0B9BE0D8839941E6645E3E91783BA"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\channel\\qmldir",
+      "Length": 554,
+      "Sha256": "43E3003DB0CBD4A44ACE08703C968867F791C3BD2E557399FC776D0C8D2D09D6"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\chatLogExport\\qmldir",
+      "Length": 432,
+      "Sha256": "47044D48C221E8F38C0D7FA8B5B7FE6F0DD2DE43AFC70D8D530106A7A6777280"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\chatRoomSetting\\qmldir",
+      "Length": 783,
+      "Sha256": "A72172DC8B205724CA969F9F4BD323883A41239812163212DB4963E596EDCFA5"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\chatUtility\\qmldir",
+      "Length": 550,
+      "Sha256": "F0677316C63B3D246146AA2BACCEAA5BCA66BFE0EAD12CB32ABD7EBCF1D660A8"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\balloonFactory\\qmldir",
+      "Length": 1906,
+      "Sha256": "ED405D222889AE8830EC1D2378ACA8ABCB762816B7FEF22971417DC0C1344D95"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\moim\\qmldir",
+      "Length": 858,
+      "Sha256": "6AF133801854F38FB5EFEBDE1E2D743F483198D40504D09AF6BD4480ACE956C1"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\qmldir",
+      "Length": 5932,
+      "Sha256": "DA97F8EEA60B94F6310A0B4345ACA4C62CA85C974A6A67EDF2B26F246218960F"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\reaction\\qmldir",
+      "Length": 826,
+      "Sha256": "0DE7AFF836D4C76030EB91BCBB5AF2157F501598F5AD74865612093436894DB0"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\sharpSearch\\qmldir",
+      "Length": 1264,
+      "Sha256": "38770A426647DB9809496084810070C572BDEAFB20CA6DD494793634890440F2"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\content\\tag\\qmldir",
+      "Length": 412,
+      "Sha256": "26981A408FA3C93C19EF3AA29EDE13C15DC659F6ACFD61F31126DA1F16B53126"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\decoration\\qmldir",
+      "Length": 1057,
+      "Sha256": "434B00012BF02268CAF4C300CF7AA9162B21503482FD6470FCFAFCA6A99E3998"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\dragForward\\qmldir",
+      "Length": 797,
+      "Sha256": "A58C071E46790E982D689597018CCAD468CAB01883CDAB819D88C1404555537D"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\footer\\qmldir",
+      "Length": 1642,
+      "Sha256": "FAD1B33AE145D601E83D4DEFD9953D8186C15E8C60C93BB9B03C0FDFBDE38F5F"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\header\\qmldir",
+      "Length": 1114,
+      "Sha256": "89D12367F6E6D48FC702BFE1A5B40E182E50F6D26E11AC43C2F8C883490F5E29"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\longMessage\\qmldir",
+      "Length": 443,
+      "Sha256": "DF3C734713AF0AA7ABD91B3F0EB10A51A338D9FBD32AC793F295DC1F3FCFBBCB"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\markdownViewer\\qmldir",
+      "Length": 412,
+      "Sha256": "FAF814BF7A1BF4B655921C3D66060DCC6D31F97417042C270CCAB3976B1AB72D"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\media\\qmldir",
+      "Length": 499,
+      "Sha256": "2F3BAC208631F1967F8EB9BF338B35C590533447FF9144D5A0761B3EFC3BB74A"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\memberList\\qmldir",
+      "Length": 1160,
+      "Sha256": "402B0E413A9BF41FEA52E4EE0BA8B86E6EEA15137CF56B65B2ACF586F2B36CF8"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\menu\\qmldir",
+      "Length": 304,
+      "Sha256": "1770293B6DF6D91CD79D1FE4F2163244A030DC19492650639421E3C47F6B5C1E"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\notification\\qmldir",
+      "Length": 789,
+      "Sha256": "BE719BC04B8A823C98B40348290C6390D20EFA3CD184A5E43379DE74DA9E97A7"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\qmldir",
+      "Length": 1814,
+      "Sha256": "B20657138E578FCB816FEF35DB9CA3840AEC5FBD28A7566C34450F7AEEFE7E54"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\search\\qmldir",
+      "Length": 224,
+      "Sha256": "D498D36547C161A2E77A76CA26E0F65071B3FCBA5EAC7F7673872E8AA81504C5"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\shared\\qmldir",
+      "Length": 450,
+      "Sha256": "1DF0676570547CED49F9693EC823A5C72A834C49FC1E1AA609E4FB57E5F3B3D9"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\suggest\\qmldir",
+      "Length": 589,
+      "Sha256": "811AE38D62260B182C493C7CB367BCFECE4E131A9A40B6B1B3A05CA9CD743A1C"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\talkBoard\\qmldir",
+      "Length": 372,
+      "Sha256": "F280E42EBBDE477870DE654A3029F647FA2E21740BD09E78F65C6BAC5F2E1A03"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chat\\thread\\qmldir",
+      "Length": 676,
+      "Sha256": "5288FC1BDF28F38B5B6211C1321DDD52137ED8719FDF74EF972394D14BF6ABD3"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\chatroomFolder\\qmldir",
+      "Length": 646,
+      "Sha256": "DC0074162A4F019533F45282B6D5337D756392F560209F0B2512D6BAB4DFDB7C"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\common\\cache\\qmldir",
+      "Length": 209,
+      "Sha256": "A145296024D6B5DE016CFB0D4DE655DD54D91D81E382BDEAAF15EF16F3D6E703"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\common\\qmldir",
+      "Length": 1480,
+      "Sha256": "4EE8B924FA15CAB2F8CF0332A8FAD11709D402A06ABC4FB450C0F64AA2BA435D"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\common\\scheme\\qmldir",
+      "Length": 215,
+      "Sha256": "45B367E73A04A67ADCCE7A8945E812623E910EE83584F73E3E5CEF837E08C712"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\decoEvent\\qmldir",
+      "Length": 364,
+      "Sha256": "7F7431B121BB08617555998E843AAC8186611D7F3E48E8B63C40375B1B2125F6"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\drawer\\adminLog\\qmldir",
+      "Length": 227,
+      "Sha256": "0467AE5524FEF5BB1D4651EF443C0607AC9D5098A0934ABD1D4249F881E62781"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\drawer\\chatroom\\qmldir",
+      "Length": 1678,
+      "Sha256": "970E6B7952D6149A4AE4E8B8531E46535E95070762C6B5E313F5F4EBCD70BB77"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\drawer\\qmldir",
+      "Length": 2840,
+      "Sha256": "0ABC6AEEED8D17984F9EEAB4D3EDE404CF1325E217F1B9687668E4E9475C8163"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\editor\\qmldir",
+      "Length": 824,
+      "Sha256": "DF4DFA6D0777DD90D2ADA9365C8A1E628A01760A023824D5E7D109B69EDCC34F"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\editProfile\\qmldir",
+      "Length": 990,
+      "Sha256": "196566C2E48535AD24521C6FBA17E5F3FA70CB634378AB4AB59875FD09856892"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\emoticon\\qmldir",
+      "Length": 1940,
+      "Sha256": "75A4B20C3E34A8FCB15FFD85E38C5BFFED3842EA1A4EB7774FAAAEC6A2DD4C57"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\floatingList\\qmldir",
+      "Length": 493,
+      "Sha256": "189B96634A3E0082988B955101AD6E8A8136978E163C1F055819474125519DC6"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\forwardList\\qmldir",
+      "Length": 695,
+      "Sha256": "0072D809B71BC936CC5831642366E4963B8DCB848D73D8C533BC06D7A6A4383B"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\friendInfo\\qmldir",
+      "Length": 411,
+      "Sha256": "9806C00CAEA182BA0E547366CBB888DE202086DA9CA87856B994B9FC13577440"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\hello\\qmldir",
+      "Length": 1087,
+      "Sha256": "8E90B7D1017467C60AD9C6BC8C7FC11AD2531D558B7CEBCBF331D0C92767782E"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\integratedSearch\\qmldir",
+      "Length": 2029,
+      "Sha256": "FF2091D5F0E8A68B77A34C4606FA7A987C587CFC24CF447952CE92518800AD5D"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\login\\qmldir",
+      "Length": 1397,
+      "Sha256": "B4176A38A12BE7168B21D592EBFD9831577B7B945C675D70281FCFC41AF039CE"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\melon\\qmldir",
+      "Length": 668,
+      "Sha256": "B641882C7EDCE05199B606A8E342E363EB05ACEDBDA753128815EA74EA586D3A"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\menu\\qmldir",
+      "Length": 1582,
+      "Sha256": "54A0FD4D38DC3988208CEE56965645F8978FA9D2F7418EEA18DCC3D5ACE62B90"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\migration\\qmldir",
+      "Length": 997,
+      "Sha256": "C378AD404D5446495AA317060116B5A27A670A8B25DF56F1D536F5170B5604F8"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\moim\\qmldir",
+      "Length": 1428,
+      "Sha256": "3B463B4E0C8F0766DF252B93F3E4253609D161DD5033975B44D4BB2EA1CE1C61"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\multiProfile\\qmldir",
+      "Length": 1268,
+      "Sha256": "8CB7197F60F416F7321F08DF1BC1BA875CC33639E3516FE761400BD584C66DA9"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\notification\\qmldir",
+      "Length": 751,
+      "Sha256": "5280D267A90CBE3F4FD466DE04F9CBB8C741F2EE1F87D1217EB0CFCC0788FFB7"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\onlineMain\\chatTab\\qmldir",
+      "Length": 1675,
+      "Sha256": "505A9CBD914826CFA62498C1854446A185EAAE4FE4BFCEA5E05866FC60C55F53"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\onlineMain\\friendTab\\qmldir",
+      "Length": 1457,
+      "Sha256": "4D6A89BE181B75C9713618EA82E44019E35A0DE8BBF0F746AC4F055EDE82094A"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\onlineMain\\moreTab\\qmldir",
+      "Length": 479,
+      "Sha256": "9F7B0CAE91713B66EE69D1952CE01C7D4FD71837DA6C4BB7BEECCA1BDF627A43"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\onlineMain\\qmldir",
+      "Length": 809,
+      "Sha256": "E45AFC1E09313298D012867D3F0B05AA17F5BD08560C24147F2713524F4BA9F4"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\openlink\\qmldir",
+      "Length": 1302,
+      "Sha256": "A4076FB5A55C3F4D8DBA7E6E2E38D21FB75EBE9E9720E8F12969189EF4D43DDB"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\common\\qmldir",
+      "Length": 1320,
+      "Sha256": "303D76E1A76C900C8F3F5973D1467588061AD2C7343ACEAEBFE64FE6B0512278"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\decoration\\qmldir",
+      "Length": 4697,
+      "Sha256": "357014877C2C4537EA5B3ABAE83D84050CE50676383EDD1CCF82612873218355"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\floating\\qmldir",
+      "Length": 657,
+      "Sha256": "992AFF4AE094250C6BA8D10C6043A3550C2A304699FB1A359A3B5ABCA10FA501"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\music\\qmldir",
+      "Length": 695,
+      "Sha256": "D944DEE336AB47326639D1BF80AD9C5AFBD88DE9037EE0E70787B984439E82D3"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\postDetailView\\qmldir",
+      "Length": 542,
+      "Sha256": "347311C351E003AFD50508B3ACD929AB44EE7ED3BB8EBE44E5B61484A340C808"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\qmldir",
+      "Length": 922,
+      "Sha256": "9DC158151F2D37C0846873010667AEFB3E0E4AC419E60C2D610AEDE51A419D90"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\shared\\qmldir",
+      "Length": 280,
+      "Sha256": "65B76F00B83259B8D04D80B5BDFC0711147A6CD35138CFA0F1268126F73589BF"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\profile\\wallet\\qmldir",
+      "Length": 372,
+      "Sha256": "30C2F590E20E666731CE59F2996310DB5D3064C905859F6E81692C0A478088E7"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\selectFriendList\\qmldir",
+      "Length": 1109,
+      "Sha256": "C1D413C6E9EAEB5594D5BC70A6FC6A8D6D1F8F2C44F4D4C08742D0E20DD35208"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\setting\\backup\\qmldir",
+      "Length": 626,
+      "Sha256": "D4265C7933C586737D66759735ED26C484DA1BA6C559274DC57F13F90C0A7BEB"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\setting\\qmldir",
+      "Length": 2529,
+      "Sha256": "7AE6258556DAE8E929AD7DC4B6016FA5C6A86C01C0CCEC55E2BF31048F41E696"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\spoiler\\qmldir",
+      "Length": 262,
+      "Sha256": "A110A03173C72EB4F4DE465079148377F66833B621EFE7E513A5FFD7C0AF34B5"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\teamchat\\qmldir",
+      "Length": 386,
+      "Sha256": "CB3C0ACB4E50A2FEC8AC0B0455497055F99CF500E5BF31224685FFC0521C81D2"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\teamchat\\setting\\qmldir",
+      "Length": 1066,
+      "Sha256": "1E234BC5D48EF610262A05928386C1ADB14958D7AF1A44C3956407C9B0F33373"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\toolSet\\qmldir",
+      "Length": 395,
+      "Sha256": "50FA3B9D5786032A41F94CF05CBA1ACB09C946D044A99A948EED2E6681CE70FD"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\updatedFriendList\\qmldir",
+      "Length": 530,
+      "Sha256": "17B5C02F2C1F56FE6DC3C45587CB3D902B548D82C677CB6553FDB482B2ECA1EB"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\vox\\qmldir",
+      "Length": 2311,
+      "Sha256": "1267211B96F4926EEE806FF120D65061F2241CFAA8F9866DF6A5631048A50E74"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\vox\\voiceroom\\qmldir",
+      "Length": 1059,
+      "Sha256": "DA7E657DCEB8D04A27849CB266D3B2D89CA64567B89441FE93FB4E83D9F2871E"
+    },
+    {
+      "Path": "Qt6\\qml\\appUI\\wallet\\qmldir",
+      "Length": 373,
+      "Sha256": "5D8245055855D3CA52AABC0608E1D53EB254D38039932F176753C634C0E1E867"
+    },
+    {
+      "Path": "Qt6\\qml\\appUpdate\\qmldir",
+      "Length": 340,
+      "Sha256": "EE3827EC5EF91C77A1D37C08E1C89201F3E3D019CA1E8CE744DE240F93C65DD4"
+    },
+    {
+      "Path": "Qt6\\qml\\qmlutility\\actionLog\\qmldir",
+      "Length": 271,
+      "Sha256": "8FFEB0B887FA32C787A86CDA980808C1C65984610FC438D4A2CEEE9F059795BB"
+    },
+    {
+      "Path": "Qt6\\qml\\qmlutility\\errorHandler\\qmldir",
+      "Length": 239,
+      "Sha256": "D99560A6CB4415A49425844E242627F791473BBE46EADB647AE9BF29DA9B779E"
+    },
+    {
+      "Path": "Qt6\\qml\\qmlutility\\eventFilter\\qmldir",
+      "Length": 233,
+      "Sha256": "1BCF512A16668BBAE6216AFAA8CD1EE8E874CEAB93DA889CA6ED98F83A13DE4D"
+    },
+    {
+      "Path": "Qt6\\qml\\qmlutility\\kakaoUrl\\qmldir",
+      "Length": 215,
+      "Sha256": "1CA03DBD7220FC249FE7E84EBA332EA59E4329F476006D81A1999CBFE7BE674C"
+    },
+    {
+      "Path": "Qt6\\qml\\qmlutility\\qmldir",
+      "Length": 373,
+      "Sha256": "9522AE3830CC3D8630E9D6E9B0C546A93E3F1D2C875347FCD08CD8474BF8F16C"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\folderlistmodel\\qmldir",
+      "Length": 266,
+      "Sha256": "A021E22347BAC8943E441BCA5A4018328B252278DBA053501854A92604098BD0"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\folderlistmodel\\qmlfolderlistmodelplugin.dll",
+      "Length": 17920,
+      "Sha256": "7B50319DE67401B7AED2BAC5C654990DC5423F90C134E2974F9AC4110E962D77"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\platform\\labsplatformplugin.dll",
+      "Length": 17920,
+      "Sha256": "F174A9930836F2C6DCCEA1A4EB60B29BDB65D8FBFF8937AF3AC1A871714C90C2"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\platform\\qmldir",
+      "Length": 253,
+      "Sha256": "74BB02960A5BC9CEF9459334069D9C6B83F4D525E1F1106AB7FCECEBE32B4FAB"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\qmlmodels\\labsmodelsplugin.dll",
+      "Length": 17920,
+      "Sha256": "9EC6B5B024B5F4A3B439AEE9756E4279070FD12EAB4A915DF48545E799DA662A"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt\\labs\\qmlmodels\\qmldir",
+      "Length": 235,
+      "Sha256": "250314144302171279962588162765F7BFACAFEEDEE6CB4ADDAF23B4E3CCAAC4"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt5Compat\\GraphicalEffects\\private\\qmldir",
+      "Length": 883,
+      "Sha256": "2E8D977E9EB67E42261E475358037EE9C0B8BF4F025932E5B6D0D8E54DFC2A36"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt5Compat\\GraphicalEffects\\private\\qtgraphicaleffectsprivateplugin.dll",
+      "Length": 434176,
+      "Sha256": "069EB99B3103D9DCF99EEDB4ADF5F284ECD6238B306AA5AB95DB8EF75B16761C"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt5Compat\\GraphicalEffects\\qmldir",
+      "Length": 2032,
+      "Sha256": "C1B23FC54E88302A784C981DAA38696E9BF0303B586972083A92A53A4361C4F4"
+    },
+    {
+      "Path": "Qt6\\qml\\Qt5Compat\\GraphicalEffects\\qtgraphicaleffectsplugin.dll",
+      "Length": 783360,
+      "Sha256": "2CAE762516563AC4859CE01409F019C9610C7EDD078C8CDEB960B79BA0084245"
+    },
+    {
+      "Path": "Qt6\\qml\\QtCore\\qmldir",
+      "Length": 217,
+      "Sha256": "A14DA79E8ED62A26E35E1CAF4461736DCA5371B22FEC9490B689616D29EEEF67"
+    },
+    {
+      "Path": "Qt6\\qml\\QtCore\\qtqmlcoreplugin.dll",
+      "Length": 17920,
+      "Sha256": "35ED7324E11FD848FBB58EEA2FFFE20D4EA50EEAE31A99DB5F6D9519E4764BF1"
+    },
+    {
+      "Path": "Qt6\\qml\\QtMultimedia\\qmldir",
+      "Length": 253,
+      "Sha256": "2A0F427A8594E31ED6B3FBC1B2242856976A02131CDDD8C59B23858DD3D67CF5"
+    },
+    {
+      "Path": "Qt6\\qml\\QtMultimedia\\quickmultimediaplugin.dll",
+      "Length": 19968,
+      "Sha256": "F3C978C1F3E13A8697878F50B7F99A701C3E3CDEBA175D5FAEA686CCF3057A5B"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\Models\\modelsplugin.dll",
+      "Length": 17920,
+      "Sha256": "6CBBB7E8DCED07AEBF29A8632A9A665363390ABFC29DE177831FC2D61FE520D3"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\Models\\qmldir",
+      "Length": 222,
+      "Sha256": "313CEC98E20382271B7627998F3AFBA3CBB1C69BC05204728406517000DB0247"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\qmldir",
+      "Length": 253,
+      "Sha256": "4487F30737A083FA69C5B9D408FC29856908CB50956A0652DB50C47B9683A289"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\qmlplugin.dll",
+      "Length": 17920,
+      "Sha256": "A9B2B8E7D3D36C724BFB801D3BD46D764DEC2F2DA50F238AB840B059FEDFAE74"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\WorkerScript\\qmldir",
+      "Length": 252,
+      "Sha256": "7E930397861106A9A5931F5448F76B3E981C0BC0C150A1E7BC6FBE6A049F9ED8"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQml\\WorkerScript\\workerscriptplugin.dll",
+      "Length": 17920,
+      "Sha256": "5A7815349C332525D2C2E101628C56FF5BBA0044A93D82150C021A6B64BC2560"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Basic\\impl\\qmldir",
+      "Length": 305,
+      "Sha256": "89DAA248EE0544AA92530173D3E969D4C5B05AC2122D836173CC50D069805CC8"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Basic\\impl\\qtquickcontrols2basicstyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "F9C80B4A9EFED66CC62458CDE152F03D20F8CED51F610FC1145E3A75C606A313"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Basic\\qmldir",
+      "Length": 4256,
+      "Sha256": "0E72106361E334BA3C77D17D2918A1685282871541F1FA4A2DC9FFE0D58B56F2"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Basic\\qtquickcontrols2basicstyleplugin.dll",
+      "Length": 18944,
+      "Sha256": "EA5B042149A1E8F582F8F9ECF3A4700D510AF81C8A75AAABEE4C67A94C271471"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\FluentWinUI3\\impl\\qmldir",
+      "Length": 788,
+      "Sha256": "77106959332EE84B3C12E93525F8BCD9843365E3C959B7BF76E03159C478633B"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\FluentWinUI3\\impl\\qtquickcontrols2fluentwinui3styleimplplugin.dll",
+      "Length": 18432,
+      "Sha256": "87A95F58A3042229F9F28BED8668572E7D777A0FBCE84257DC9197EDF51357BD"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\FluentWinUI3\\qmldir",
+      "Length": 2799,
+      "Sha256": "326952F8D6DEF6921C4F06828B59C7C194849B8AAF4341209F5032D9C29AAEC6"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\FluentWinUI3\\qtquickcontrols2fluentwinui3styleplugin.dll",
+      "Length": 3217408,
+      "Sha256": "A3746DC25E9BD73AD153AF620B1DBB3AC35F5A78D2B902D17ABC0BD9CD8FB40D"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Fusion\\impl\\qmldir",
+      "Length": 852,
+      "Sha256": "E81F0AC7A25203D1DF8509FF965065E4528AB25402B59CD5A87BF1CE88931A28"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Fusion\\impl\\qtquickcontrols2fusionstyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "160A8F9C919A7DE3ADEC0C063DD45ED251B214AB27A6C2B9C6DD6ABF0122CF63"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Fusion\\qmldir",
+      "Length": 3606,
+      "Sha256": "DB860F361DCD4ED7D32A24C00B06C18AD6FD2824515C18E401F0844DDDEF1279"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Fusion\\qtquickcontrols2fusionstyleplugin.dll",
+      "Length": 18944,
+      "Sha256": "F134723E78519EBBBDF42A3F620F2420B9DA1FAE44A3447A95A6689FA1828C3B"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Imagine\\impl\\qmldir",
+      "Length": 401,
+      "Sha256": "43751B206C90105F33FEC362E468B4D8E5791D286AE6A7FFA1C62C81954C8C51"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Imagine\\impl\\qtquickcontrols2imaginestyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "754BA343048138EF0723428DF1CF3E398147CB3306F5474A48438267EBBFEC23"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Imagine\\qmldir",
+      "Length": 3552,
+      "Sha256": "75328CEE1A14C97D3A4B63E8A16CC57A8C80F46751CCE05D0CF23A21DD4C53F8"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Imagine\\qtquickcontrols2imaginestyleplugin.dll",
+      "Length": 18944,
+      "Sha256": "9C9C50A4E71C6E11F5D8B870F65D5B73F979F35BC812047C6EDE8CE9BFBD41BA"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\impl\\qmldir",
+      "Length": 295,
+      "Sha256": "D968AED9B217C5A95B8A0D3D3F48635302696B9B2F5F7E73AB16E8BE6A9FC66B"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\impl\\qtquickcontrols2implplugin.dll",
+      "Length": 17920,
+      "Sha256": "F5280694788DBB4AB952122740B15A309FD6DA4A14720A93228F42AEB5AE59AE"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Material\\impl\\qmldir",
+      "Length": 1074,
+      "Sha256": "530397BE678FB4BE8183115A5EE7A33689F98E50BE85BC8192D4A03EF1896504"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Material\\impl\\qtquickcontrols2materialstyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "C618505B4E9B3C7BD85CB17B1A937D1B176F5174FF801904933B11BFF822E607"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Material\\qmldir",
+      "Length": 3732,
+      "Sha256": "33F9D0433AA03EF1F7EDA0DD01BD1B2501AFD2FCFCDDFE8DA2E07DCAC9A5D3D0"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Material\\qtquickcontrols2materialstyleplugin.dll",
+      "Length": 18944,
+      "Sha256": "B9409FEECD2F16F1C88E6B42B387D44EA0C2DC36BF2369CB2179D2F9333C4E66"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\qmldir",
+      "Length": 667,
+      "Sha256": "5919BDA2E85C7312B3091E368E42FB75E29A2A8CCFCB6A529575C85B0693D79E"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\qtquickcontrols2plugin.dll",
+      "Length": 28160,
+      "Sha256": "D64DEFE87A9F907CF5012C577F90D69327DCA06004706692BD1490179C1ED1A5"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Universal\\impl\\qmldir",
+      "Length": 563,
+      "Sha256": "3908002416F996DB1D71A2D1277ACFE534C2E668F4A7B376F1B429487B889703"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Universal\\impl\\qtquickcontrols2universalstyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "D98164C37E3B8BA31FEC725DFFF6894831DD6775D0511C316E333D880B8FAE58"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Universal\\qmldir",
+      "Length": 3625,
+      "Sha256": "6A0AAA69B06F1007030D2A562E9815396B1570330ABD6D385B5D6664ABD7CB68"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Universal\\qtquickcontrols2universalstyleplugin.dll",
+      "Length": 18944,
+      "Sha256": "C83A98793F77D3E2A792FB0CAAF3CCA20A98141EA3F4409E0C44D6C8DFF6803D"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Windows\\impl\\qmldir",
+      "Length": 498,
+      "Sha256": "8EFF4B2D81B9AE4983F66BADE6CC5956D61782E8264FB082850A88D9F98C05B4"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Windows\\impl\\qtquickcontrols2windowsstyleimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "526EEDEA7C06A442DB5FA9FB5604C9DE3E924E1F600F8D7C252E7D090F1FD48A"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Windows\\qmldir",
+      "Length": 2114,
+      "Sha256": "D846248FD1DC9D04CCF6D2ED45E1ECF3B9C8DE3B812AF4E7E1B162489C8BA529"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Controls\\Windows\\qtquickcontrols2windowsstyleplugin.dll",
+      "Length": 627200,
+      "Sha256": "A4CCA2A9913C06A7D162D901E5D4BE04436543C2F126DB0BDD762996E2F8D35D"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Dialogs\\qmldir",
+      "Length": 273,
+      "Sha256": "6B547B8E506FD70E034967FA4678368A515DC8E7CDBBDD0FD2B1F263B28FE46C"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Dialogs\\qtquickdialogsplugin.dll",
+      "Length": 17920,
+      "Sha256": "86E03239118FE1C7E428AE7A4CAEFA766FBE3B9F98C13D2D7CA27D45E3C8C84F"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Dialogs\\quickimpl\\qmldir",
+      "Length": 3101,
+      "Sha256": "A340B2051D6639235A96FC178DA0DA84D7842E8C71FFA946C6AD698725CF50B0"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Dialogs\\quickimpl\\qtquickdialogs2quickimplplugin.dll",
+      "Length": 17920,
+      "Sha256": "949C6A6FA1FFC88C2DC624900DE09BCC10CA302837494D139A5A165EF40B8BEA"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Effects\\effectsplugin.dll",
+      "Length": 17920,
+      "Sha256": "4E118E50A89145242932D7DD67E80F289F11B9BAB6894232141199B06C84CC5D"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Effects\\qmldir",
+      "Length": 219,
+      "Sha256": "AC0C9015D65B328279EB9F39FFD189CE79CF4991B4D3BE44CE4E9DB0A975676C"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Layouts\\qmldir",
+      "Length": 250,
+      "Sha256": "BE7BC0D0DEFD3037FD4493987ADE323210F191BAD527255EB32D1DF15B1B8EDF"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Layouts\\qquicklayoutsplugin.dll",
+      "Length": 17920,
+      "Sha256": "942B4D3F0F333B315FB9ED9636A0FF85778D223984C042E9B17E69F5F99D587B"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\NativeStyle\\qmldir",
+      "Length": 2348,
+      "Sha256": "3C8F859F906CCBC53E9FCC3A224C50247080D131549C7433CA6FDB992B56C167"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\NativeStyle\\qtquickcontrols2nativestyleplugin.dll",
+      "Length": 898560,
+      "Sha256": "ABF0C7401257FBCE9D51E1552F4C0107BC7B54C93C92709181D6E55D015F495F"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Particles\\particlesplugin.dll",
+      "Length": 17920,
+      "Sha256": "1D4501C553742AC4D7D156B36ECC6506F4C55552E09DF7C02B2C47DD971650E7"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Particles\\qmldir",
+      "Length": 230,
+      "Sha256": "0A72DCE447300737FA8489363F8B6293BD050BD3DAB0188FB6AE3C44AE0C2237"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\qmldir",
+      "Length": 215,
+      "Sha256": "137C386F9B2BA49FB3A3417B55096F6F1BD15A794A98613A862B490A6FE4FA79"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\qtquick2plugin.dll",
+      "Length": 17920,
+      "Sha256": "7D4962C06F73B5BF1E001D52C6DDDE7249BE8DE31DC87C7996EF5524C2CA4C90"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Shapes\\qmldir",
+      "Length": 207,
+      "Sha256": "DE2DAB12C07574207DB93315EBF5BD6EC6656D1AA506DF756328F73342B2A7F9"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Shapes\\qmlshapesplugin.dll",
+      "Length": 17920,
+      "Sha256": "034221E2824E57AD37FB7FF3FB642E495CA13D16E80B46172BD5BFA1A107B652"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Templates\\qmldir",
+      "Length": 237,
+      "Sha256": "60E185A2A878267D15F2B54F6088E1BCB3C7E66B67AC016B121B9E79B305A9AC"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Templates\\qtquicktemplates2plugin.dll",
+      "Length": 18432,
+      "Sha256": "C1D2C1B23C00FD624A3CCD2B00583538D0AA01B31380636ADCA91A5A20DDAE7E"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Window\\qmldir",
+      "Length": 213,
+      "Sha256": "CF518C3574E25F91ACAEC7AD8831E28C18FCCFE15411672EA56809B2EB94077C"
+    },
+    {
+      "Path": "Qt6\\qml\\QtQuick\\Window\\quickwindowplugin.dll",
+      "Length": 19456,
+      "Sha256": "94DE658A990754DA06D53A1969E0B892B9AB005750C2B16FDDBDDA46A6E89B8E"
+    },
+    {
+      "Path": "Qt6\\qml\\style\\qmldir",
+      "Length": 187,
+      "Sha256": "E9008198C54C3B79DF499461C3357B5A6EB6CF57C7938D8BA1809296473D45DB"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\chatRoomList\\menu\\qmldir",
+      "Length": 239,
+      "Sha256": "28D9DBCDDB2E6077160EDF36A91C9E08904670DFBA847B95F3D6E12A0DB38FB4"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\chatRoomList\\qmldir",
+      "Length": 405,
+      "Sha256": "346C16725448D65FE1B9B5C50D11AFA1B1EB8E1B79091CD935295C887339452D"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\contactList\\qmldir",
+      "Length": 236,
+      "Sha256": "A791A559A333056E027244A3A4DB7DF83C231D97AC568636D85DA01B23F2B68E"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\mediaFrame\\qmldir",
+      "Length": 1046,
+      "Sha256": "644C55F6BAFADCDDA0CFDC857E83FA4CDAA9F38E836CC4702EA55D9740C38C97"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\profile\\qmldir",
+      "Length": 696,
+      "Sha256": "E5CD48F25C048D72277204011E73BE8E2A24A29D60E344391BF21709FAC93DDD"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\qmldir",
+      "Length": 4182,
+      "Sha256": "4AE8637A0401AF573739BB6793E24DE67DF23DC694DFC46F287022777B727137"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\talkCalendar\\qmldir",
+      "Length": 550,
+      "Sha256": "9106EA62437589562D3A877B64C2ADF2A13AA66F246777C796D8D281ECBA8727"
+    },
+    {
+      "Path": "Qt6\\qml\\uicomponent\\universal\\qmldir",
+      "Length": 1213,
+      "Sha256": "362FB721F284A89A577CC21523CD0D7086F44CF10F99B8FCDF6295353599F2AA"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ar.qm",
+      "Length": 172037,
+      "Sha256": "22C666EF81F17D9D70D65B71E730F78A879DE16FDC4BA3A02C0258DE8BB0B3B1"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_bg.qm",
+      "Length": 249759,
+      "Sha256": "48B7B08123D464F34DA8DF3482611893D25F71CE92E5D59E8C9668D37F8007DF"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ca.qm",
+      "Length": 324507,
+      "Sha256": "BD6A609DF74BBF124FF76C03793B69AE7842E4EB4FEE35A83A7D99263369C2B2"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_cs.qm",
+      "Length": 190560,
+      "Sha256": "B1078601807D3938C6ACFA1CD0C762094FA76C2D276CDA61C910FC0B643708DB"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_da.qm",
+      "Length": 265100,
+      "Sha256": "80692B063F4AFF4D6AD98DE649898B9B51AEC221E6C69656FEB5940BB9AC9CF4"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_de.qm",
+      "Length": 349372,
+      "Sha256": "1E11876BAC0C317DD8D3D1FB76CBD6D68A4747F313B66EC1606A8832FC509263"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_en.qm",
+      "Length": 33,
+      "Sha256": "494AC9A2B2CB2FDECED353F4A9F898ED8DCF616E9BC667438C62681E3F7F79CF"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_es.qm",
+      "Length": 244469,
+      "Sha256": "9F31ECDD9BABB2ABFBC9BAA32F782C66EE35531E72B17B82C44F2132FFC60BF0"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_fa.qm",
+      "Length": 189261,
+      "Sha256": "E1252E8374BB13B5C373EE1E7C95F6F2F20CFA387982B90CB893155777A24D5C"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_fi.qm",
+      "Length": 259559,
+      "Sha256": "318ACA688C5CE84E7F7BDB63765A52B10830C5C3A22244EED75C5960F58B1520"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_fr.qm",
+      "Length": 226558,
+      "Sha256": "E6FDBA8B89EAAB41A81CA17037D5E446283011FF1CCC7BC1950D02C24819D5E3"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_gd.qm",
+      "Length": 189580,
+      "Sha256": "63B439DD44139AA3AED54C2EBE03FA9BC77F22C14ED8FBA8EFF2608445BB233D"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_he.qm",
+      "Length": 138690,
+      "Sha256": "E1EBCA16AFE8994356F81CA007FBDB9DDF865842010FE908923D873B687CAD3F"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_hr.qm",
+      "Length": 224679,
+      "Sha256": "6616A7D9EF89BC869172C87DF1FE03FC23EADBBDDB3C0503EEFE6437CB503C70"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_hu.qm",
+      "Length": 320924,
+      "Sha256": "3B8BB98862061C2C5867DA0F656C69475146F7CA363380002058F03D707DAC91"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_it.qm",
+      "Length": 178284,
+      "Sha256": "66C3B4928769D10154DD4E35522D50526ACF9BA3CE83154796D7517539B865C7"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ja.qm",
+      "Length": 191193,
+      "Sha256": "1FF7724B94B0FF1D0EE0ADAAF6EE8C2AFCEDEB8ED78048249B71735EA8B7A571"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ka.qm",
+      "Length": 312244,
+      "Sha256": "4DF496E3B77845133D78A4CAB62553FC3B713B616939F5877DD23E8DF224A033"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ko.qm",
+      "Length": 219569,
+      "Sha256": "DEF2E538AC914EEFB1B7275378D9F30615188B098AD4FE0836EEB95C423B8D2D"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_lg.qm",
+      "Length": 315764,
+      "Sha256": "31C0CC4CE13B1D74FE0C19ED0B47638FB31E20C93EE08092533E884007AEBFB5"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_lv.qm",
+      "Length": 207499,
+      "Sha256": "D87CB760D1864772E28190BA1539821EAA7963E18C6D021F43F2BB1F01ED9B9A"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_nl.qm",
+      "Length": 291883,
+      "Sha256": "2CA8AC0443343374F50229D93FEFF3C3A420897DE725E419ADF36922E798BD72"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_nn.qm",
+      "Length": 275220,
+      "Sha256": "3DA1BDB90EA1C68441FFE196A382A42B9FAA67C67BF1ADD076C3403022B01D90"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_pl.qm",
+      "Length": 241238,
+      "Sha256": "DEA2299E3A4AE59C98014F9DE0C941F82017DEC1C4874E12F9D35F02223AB4C6"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_pt_BR.qm",
+      "Length": 443871,
+      "Sha256": "32F5BE3FD8FEB325277821090CDD0C00A58A730556BCB0D36D88FFDC52D9585B"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_ru.qm",
+      "Length": 287222,
+      "Sha256": "C05CB46C3EC8964D8B6EC2F201DC28E5976D91E65F4805A09C029F898D19BE31"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_sk.qm",
+      "Length": 184222,
+      "Sha256": "63072516F96815CE7CE870A8F83E9FAAFED8DCB2FB1A79C076F9BE7E53F74ED9"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_sv.qm",
+      "Length": 309065,
+      "Sha256": "C2B33C2B29F339D70B8F40B49480088341BA741929ACB579AABD381463237039"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_tr.qm",
+      "Length": 361280,
+      "Sha256": "6164F40EA95B806E356F66E42BF9C68E00F77DF9AE8FB0D012DD083B2D3665BE"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_uk.qm",
+      "Length": 249650,
+      "Sha256": "B181C5B9B4EB092E6175F35AEEA0F9473C7C53CD9960079D00277A8CDB4C115E"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_zh_CN.qm",
+      "Length": 222019,
+      "Sha256": "8834FFC07D1413EEB83A14D3BB6012D4D5DB2F2E32F39E66AE2493CF718A2A59"
+    },
+    {
+      "Path": "translations\\Qt6\\qt_zh_TW.qm",
+      "Length": 136587,
+      "Sha256": "C39C4CD7B841F634618FC00935297B782B597B4EC8BAF767E87AB8B2FF1EC095"
+    },
+    {
+      "Path": "version.info",
+      "Length": 49092,
+      "Sha256": "59B1779935BB124479EA0C845A88C35698245F5D5A77DC801386410B32EBC06D"
+    }
+  ]
+}

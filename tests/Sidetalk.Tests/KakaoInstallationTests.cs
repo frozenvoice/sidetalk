@@ -49,7 +49,7 @@ internal static class KakaoInstallationTests
         result = DependencyDetector.ClassifyKakao(candidates, path => path == modern[2], Read);
         Assert.True(result.Available, "Verified per-user installation must remain observable for stop and diagnostics.");
         Assert.Equal(modern[2], result.Path);
-        Assert.True(result.Detail.Contains(KakaoExecutable.ModernLocationGuidance, StringComparison.Ordinal), "Per-user location did not explain the execution block.");
+        Assert.Contains("사용자별 설치", result.Detail);
 
         result = DependencyDetector.ClassifyKakao(candidates, path => path == legacy, Read);
         Assert.True(result.Available, "Legacy-only installation was not available.");

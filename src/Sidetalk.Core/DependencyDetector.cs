@@ -40,7 +40,7 @@ public static class DependencyDetector
             if (!identity.PublisherVerified) throw new InvalidDataException("공식 카카오톡 배포자 서명을 검증하지 못했습니다.");
             var detail = Path.GetFileName(path).Equals(KakaoExecutable.ModernName, StringComparison.OrdinalIgnoreCase) &&
                 !KakaoExecutable.IsMachineModernPath(path)
-                ? "설치됨 · 배포자 서명 확인 · " + KakaoExecutable.ModernLocationGuidance
+                ? "사용자별 설치 · 배포자 서명 확인"
                 : "설치됨 · 배포자 서명 확인";
             return new(name, path, identity.Version, detail, true) { Condition = DependencyCondition.Verified };
         }
