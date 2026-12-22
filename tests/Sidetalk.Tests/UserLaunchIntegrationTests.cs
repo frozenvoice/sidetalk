@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -27,7 +28,9 @@ internal static class UserLaunchIntegrationTests
         ("Uninstall removes only verified owned links for this executable and keeps the choice", UninstallRemovesOwnedLinks),
         ("Uninstall preserves edited links, other installations and unowned collisions", UninstallPreservesForeignLinks),
         ("Uninstall without settings creates nothing", UninstallWithoutSettingsIsReadOnly),
-        ("Uninstall refuses corrupt or interrupted settings without deleting links", UninstallFailsClosed)
+        ("Uninstall refuses corrupt or interrupted settings without deleting links", UninstallFailsClosed),
+        ("User launch checks only selected and recorded shortcut locations for redirection", UnselectedRedirectedLocation),
+        ("User launch refuses selected or recorded redirected locations without changes", UsedRedirectedLocation)
     ];
 
     private static void PreviousTargetsAreReported()
@@ -127,6 +130,60 @@ internal static class UserLaunchIntegrationTests
         File.WriteAllText(fixture.Pending, "{}");
         Assert.Throws<InvalidDataException>(() => fixture.Integration.RemoveLinksForUninstall());
         fixture.AssertSnapshot(snapshot);
+    }
+
+    private static void UnselectedRedirectedLocation()
+    {
+        var fixture = new Fixture();
+        var target = fixture.RedirectDesktop();
+        try
+        {
+            var foreign = Path.Combine(target, UserLaunchIntegration.LinkFileName);
+            File.WriteAllText(foreign, "foreign shortcut bytes");
+            Assert.Equal(new UserLaunchOptions(), fixture.Integration.Inspect().Options);
+            var options = new UserLaunchOptions(false, true, true);
+            Assert.Equal(options, fixture.Integration.Apply(options).Options);
+            Assert.False(fixture.Integration.Inspect().NeedsUpdate);
+            Assert.True(File.Exists(fixture.MenuLink) && File.Exists(fixture.StartupLink));
+            fixture.Integration.Apply(new(false, true, false));
+            Assert.False(File.Exists(fixture.StartupLink));
+            var result = fixture.Integration.RemoveLinksForUninstall();
+            Assert.Equal(1, result.Removed.Count);
+            Assert.False(File.Exists(fixture.MenuLink));
+            Assert.Equal("foreign shortcut bytes", File.ReadAllText(foreign));
+            Assert.Equal(1, Directory.EnumerateFileSystemEntries(target).Count());
+            fixture.AssertNoTransaction();
+        }
+        finally { Directory.Delete(fixture.Locations.Desktop); }
+    }
+
+    private static void UsedRedirectedLocation()
+    {
+        var selected = new Fixture();
+        var target = selected.RedirectDesktop();
+        try
+        {
+            Assert.Throws<InvalidDataException>(() => selected.Integration.Apply(new(true, true, true)));
+            Assert.False(Directory.Exists(selected.Locations.SettingsRoot));
+            Assert.False(File.Exists(selected.MenuLink) || File.Exists(selected.StartupLink));
+            Assert.False(Directory.EnumerateFileSystemEntries(target).Any());
+        }
+        finally { Directory.Delete(selected.Locations.Desktop); }
+
+        var recorded = new Fixture();
+        recorded.Integration.Apply(new(true, true, true));
+        var snapshot = recorded.SnapshotManaged();
+        target = recorded.RedirectDesktop();
+        try
+        {
+            Assert.Throws<InvalidDataException>(() => recorded.Integration.Inspect());
+            Assert.Throws<InvalidDataException>(() => recorded.Integration.Apply(new(false, true, true)));
+            Assert.Throws<InvalidDataException>(() => recorded.Integration.RemoveLinksForUninstall());
+            recorded.AssertSnapshot(snapshot);
+            Assert.Equal(1, Directory.EnumerateFileSystemEntries(target).Count());
+            recorded.AssertNoTransaction();
+        }
+        finally { Directory.Delete(recorded.Locations.Desktop); }
     }
 
     private static void DefaultsAreReadOnly()
@@ -444,6 +501,21 @@ internal static class UserLaunchIntegrationTests
                 Path.Combine(Root, "startup"), Path.Combine(Root, "settings"));
             Executable = CreateExecutable("설치 위치 with spaces");
             Integration = new(Locations, Executable, Backend);
+        }
+
+        /// <summary>Replaces the synthetic desktop with a junction to a sibling folder holding its content.</summary>
+        public string RedirectDesktop()
+        {
+            var target = Path.Combine(Root, "redirected desktop");
+            if (Directory.Exists(Locations.Desktop)) Directory.Move(Locations.Desktop, target);
+            else Directory.CreateDirectory(target);
+            using var process = Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c mklink /J \"{Locations.Desktop}\" \"{target}\"")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
+            }) ?? throw new InvalidOperationException("Could not create synthetic junction.");
+            process.WaitForExit();
+            Assert.Equal(0, process.ExitCode);
+            return target;
         }
 
         public string CreateExecutable(string folder)

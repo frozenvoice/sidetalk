@@ -887,7 +887,7 @@ internal sealed partial class SetupRecovery
             AdminRightsRecovery.ContainsRepair(plan) && AdminRightsRecovery.CapturePermitsRepair(observation, profile));
     private static bool IsApprovedUiTransition(SetupRecoveryUiState before, SetupRecoveryUiState after)
     {
-var afterIds = after.ApprovedManagementProcesses.Select(process => process.Normalize())
+        var afterIds = after.ApprovedManagementProcesses.Select(process => process.Normalize())
             .ToDictionary(process => (process.ProcessId, process.CreationTimeUtcTicks), process => process, EqualityComparer<(int, long)>.Default);
         return afterIds.Count == 0;
     }
