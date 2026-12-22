@@ -13,6 +13,7 @@ internal static class ResidualRecoveryTests
         ("Residual recovery: missing rights and empty box retains explicit repair", EmptyUsesExistingRepair),
         ("Residual recovery: healthy helper-only policy preserves existing ordinary stop", HealthyHelpersKeepExistingStop),
         ("Residual recovery: Kakao and mixed processes never offer cleanup", KakaoBlocksCleanup),
+        ("Residual recovery: cleanup never runs checks, commands or repair on the calling UI thread", CleanupLeavesCallingThread),
         ("Residual recovery: helpers-only observation offers cleanup without general stop", HelpersAreObservedReadOnly),
         ("Residual recovery: unknown image and SID identity blocks cleanup", UnknownIdentityBlocks),
         ("Residual recovery: duplicate PIDs block cleanup", DuplicateIdentityBlocks),
@@ -388,6 +389,66 @@ internal static class ResidualRecoveryTests
         h.AssertPreserved();
     }
 
+    private static void CleanupLeavesCallingThread()
+    {
+        using var h = new Harness();
+        using var controller = h.Controller();
+        var approval = Approval(controller);
+        var work = new System.Collections.Concurrent.ConcurrentQueue<(string Step, int Thread)>();
+        void Record(string step) => work.Enqueue((step, Environment.CurrentManagedThreadId));
+        h.Runtime.BeforeVerify = () => Record("verify");
+        h.Runner.AfterStart = () => Record("start");
+        h.Environment.BeforeInspect = () => Record("inspect");
+        h.Environment.BeforeApply = () => Record("apply");
+        var uiThread = 0;
+        var resumedThread = 0;
+        var verified = false;
+        RunWithUiContext(async () =>
+        {
+            uiThread = Environment.CurrentManagedThreadId;
+            verified = (await controller.CleanResidualBoxAndPrepareAsync(approval)).CurrentConfigurationVerified;
+            resumedThread = Environment.CurrentManagedThreadId;
+        });
+        Assert.True(verified);
+        Assert.Equal(uiThread, resumedThread);
+        foreach (var step in new[] { "inspect", "verify", "start", "apply" })
+            Assert.True(work.Any(entry => entry.Step == step));
+        Assert.Empty(work.Where(entry => entry.Thread == uiThread).ToArray());
+        // The last safety check and the command stay on one thread with nothing awaited between.
+        var steps = work.ToArray();
+        var start = Array.FindIndex(steps, entry => entry.Step == "start");
+        Assert.Equal("verify", steps[start - 1].Step);
+        Assert.Equal(steps[start - 1].Thread, steps[start].Thread);
+        h.AssertPreserved();
+    }
+
+    /// <summary>Runs async work on one dedicated thread that resumes continuations, like a WPF dispatcher.</summary>
+    private static void RunWithUiContext(Func<Task> body)
+    {
+        using var queue = new System.Collections.Concurrent.BlockingCollection<(SendOrPostCallback Callback, object? State)>();
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            SynchronizationContext.SetSynchronizationContext(new QueueContext(queue));
+            try
+            {
+                var task = body();
+                task.ContinueWith(_ => queue.CompleteAdding(), TaskScheduler.Default);
+                foreach (var (callback, state) in queue.GetConsumingEnumerable()) callback(state);
+                task.GetAwaiter().GetResult();
+            }
+            catch (Exception error) { failure = error; }
+        });
+        thread.Start();
+        thread.Join();
+        if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    private sealed class QueueContext(System.Collections.Concurrent.BlockingCollection<(SendOrPostCallback Callback, object? State)> queue) : SynchronizationContext
+    {
+        public override void Post(SendOrPostCallback callback, object? state) => queue.Add((callback, state));
+    }
+
     private static void DuplicateCalls()
     {
         using var h = new Harness();
@@ -396,6 +457,7 @@ internal static class ResidualRecoveryTests
         var approval = Approval(controller);
         var first = controller.CleanResidualBoxAndPrepareAsync(approval);
         var second = controller.CleanResidualBoxAndPrepareAsync(approval);
+        Assert.True(SpinWait.SpinUntil(() => h.Runner.Handle is not null || first.IsCompleted, TimeSpan.FromSeconds(10)));
         Assert.Equal(1, h.Runner.Starts);
         h.Runner.Handle!.Complete();
         Assert.True(first.GetAwaiter().GetResult().CurrentConfigurationVerified);
@@ -589,9 +651,12 @@ internal static class ResidualRecoveryTests
     {
         public int Writes { get; private set; }
         public int Quiesces { get; private set; }
+        public Action? BeforeInspect { get; set; }
+        public Action? BeforeApply { get; set; }
         public SetupRecoveryUiState Ui { get; set; } = SetupRecoveryUiState.Empty;
         public SetupRecoveryObservation Inspect(ProfileStore store, BoxProfile? profile, CancellationToken cancellationToken = default)
         {
+            BeforeInspect?.Invoke();
             Assert.Equal(h.Profile, profile);
             var config = h.Configuration();
             var sections = new Dictionary<string, IReadOnlyDictionary<string, string[]>>(StringComparer.OrdinalIgnoreCase)
@@ -618,6 +683,7 @@ internal static class ResidualRecoveryTests
         public SetupRecoveryChangeResult ApplyChange(SetupRecoveryObservation observation, SetupRecoveryPlan plan,
             SetupRecoveryChange change, CancellationToken cancellationToken = default)
         {
+            BeforeApply?.Invoke();
             Assert.Equal(h.Profile.BoxName, change.Section);
             Assert.Equal("DropAdminRights", change.Key);
             Assert.SequenceEqual(new[] { "y" }, change.DesiredValues);
