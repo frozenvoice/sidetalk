@@ -327,7 +327,7 @@ public sealed partial class SidetalkController : ISidetalkController, IQuickLaun
             if (!(launch ? snapshot.CanLaunch : snapshot.CanStop)) throw new InvalidOperationException(snapshot.Detail);
             cancellationToken.ThrowIfCancellationRequested();
             var startExe = Path.Combine(Path.GetDirectoryName(snapshot.Sandboxie.Path!)!, "Start.exe");
-            runtime.VerifyCommandFiles(startExe, snapshot.Kakao.Path!);
+            await Task.Run(() => runtime.VerifyCommandFiles(startExe, snapshot.Kakao.Path!));
             var useCache = launch && KakaoExecutable.IsUserInstallation(snapshot.Kakao.Path);
             if (useCache)
             {

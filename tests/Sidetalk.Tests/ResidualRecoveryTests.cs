@@ -403,7 +403,7 @@ internal static class ResidualRecoveryTests
         var uiThread = 0;
         var resumedThread = 0;
         var verified = false;
-        RunWithUiContext(async () =>
+        SyntheticUiThread.Run(async () =>
         {
             uiThread = Environment.CurrentManagedThreadId;
             verified = (await controller.CleanResidualBoxAndPrepareAsync(approval)).CurrentConfigurationVerified;
@@ -420,33 +420,6 @@ internal static class ResidualRecoveryTests
         Assert.Equal("verify", steps[start - 1].Step);
         Assert.Equal(steps[start - 1].Thread, steps[start].Thread);
         h.AssertPreserved();
-    }
-
-    /// <summary>Runs async work on one dedicated thread that resumes continuations, like a WPF dispatcher.</summary>
-    private static void RunWithUiContext(Func<Task> body)
-    {
-        using var queue = new System.Collections.Concurrent.BlockingCollection<(SendOrPostCallback Callback, object? State)>();
-        Exception? failure = null;
-        var thread = new Thread(() =>
-        {
-            SynchronizationContext.SetSynchronizationContext(new QueueContext(queue));
-            try
-            {
-                var task = body();
-                task.ContinueWith(_ => queue.CompleteAdding(), TaskScheduler.Default);
-                foreach (var (callback, state) in queue.GetConsumingEnumerable()) callback(state);
-                task.GetAwaiter().GetResult();
-            }
-            catch (Exception error) { failure = error; }
-        });
-        thread.Start();
-        thread.Join();
-        if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
-    }
-
-    private sealed class QueueContext(System.Collections.Concurrent.BlockingCollection<(SendOrPostCallback Callback, object? State)> queue) : SynchronizationContext
-    {
-        public override void Post(SendOrPostCallback callback, object? state) => queue.Add((callback, state));
     }
 
     private static void DuplicateCalls()
