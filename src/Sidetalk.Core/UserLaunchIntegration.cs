@@ -90,7 +90,7 @@ public sealed class UserLaunchIntegration
     public UserLaunchIntegrationStatus Apply(UserLaunchOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
-        RequireDirectoriesSafe();
+        RequireLocationsSafe(Enum.GetValues<LinkKind>().Where(kind => Enabled(options, kind)));
         Directory.CreateDirectory(locations.SettingsRoot);
         ProfileStore.RejectReparseAncestors(locations.SettingsRoot);
         var lockPath = Path.Combine(locations.SettingsRoot, "integration.lock");
@@ -103,8 +103,10 @@ public sealed class UserLaunchIntegration
         var changes = new List<Change>();
         foreach (var kind in Enum.GetValues<LinkKind>())
         {
-            var path = LinkPath(kind);
             var oldRecord = previous?.Links.SingleOrDefault(link => link.Kind == kind);
+            // A location neither selected nor recorded is not ours to read or judge.
+            if (oldRecord is null && !Enabled(options, kind)) continue;
+            var path = LinkPath(kind);
             var oldBytes = ReadOptional(path);
             if (oldRecord is not null && oldBytes is not null) RequireOwned(oldRecord, oldBytes);
             if (Enabled(options, kind))
@@ -144,7 +146,7 @@ public sealed class UserLaunchIntegration
     /// </summary>
     public UserLaunchUninstallResult RemoveLinksForUninstall()
     {
-        RequireDirectoriesSafe();
+        RequireLocationsSafe([]);
         if (!Directory.Exists(locations.SettingsRoot)) return new([], []);
         var lockPath = Path.Combine(locations.SettingsRoot, "integration.lock");
         ProfileStore.RejectReparseAncestors(lockPath);
@@ -171,7 +173,7 @@ public sealed class UserLaunchIntegration
 
     private Manifest? ReadManifest()
     {
-        RequireDirectoriesSafe();
+        RequireLocationsSafe([]);
         if (File.Exists(PendingPath) || Directory.Exists(PendingPath) ||
             (Directory.Exists(locations.SettingsRoot) && Directory.EnumerateFileSystemEntries(locations.SettingsRoot, "transaction-*").Any()))
             throw new InvalidDataException($"미완료 바로가기 설정 변경을 보존했습니다. 저장 상태를 먼저 확인하세요: {locations.SettingsRoot}");
@@ -196,6 +198,8 @@ public sealed class UserLaunchIntegration
             if (record.Link != MakeLink(manifest.OwnerId, record.Kind, oldTarget))
                 throw new InvalidDataException("바로가기의 이전 설치 경로·인자·소유 표식이 일치하지 않습니다.");
         }
+        // Check every recorded location up front so no caller stops halfway through its links.
+        RequireLocationsSafe(manifest.Links.Select(link => link.Kind));
         return manifest;
     }
 
@@ -373,10 +377,14 @@ public sealed class UserLaunchIntegration
         return memory.ToArray();
     }
 
-    private void RequireDirectoriesSafe()
+    /// <summary>
+    /// Always checks the settings folder, plus only the shortcut locations in use. A redirected
+    /// folder the user did not select (such as a OneDrive desktop) must not block the others.
+    /// </summary>
+    private void RequireLocationsSafe(IEnumerable<LinkKind> kinds)
     {
-        foreach (var path in new[] { locations.Desktop, locations.StartMenu, locations.Startup, locations.SettingsRoot })
-            ProfileStore.RejectReparseAncestors(path);
+        ProfileStore.RejectReparseAncestors(locations.SettingsRoot);
+        foreach (var kind in kinds) ProfileStore.RejectReparseAncestors(Path.GetDirectoryName(LinkPath(kind))!);
     }
 
     private static string CanonicalDirectory(string path)
