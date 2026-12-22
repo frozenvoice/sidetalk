@@ -204,7 +204,9 @@ internal sealed class WindowsSetupRecoveryEnvironment : ISetupRecoveryEnvironmen
         cancellationToken.ThrowIfCancellationRequested();
         var folder = observation.Install.SandboxiePath;
         var current = CaptureManagementProcesses(folder, observation.UserSid ?? ProfileStore.CurrentSid());
-        if (current.HasUnsafe || CaptureActiveSbieIni(folder, observation.UserSid ?? ProfileStore.CurrentSid()).HasAny)
+        if (current.HasUnsafe)
+            return new(false, "다른 사용자·세션 또는 신원 조회 불가 Sandboxie 관리 도구가 있어 복구를 진행하지 않았습니다. 해당 도구를 닫고 다시 조회하세요.");
+        if (CaptureActiveSbieIni(folder, observation.UserSid ?? ProfileStore.CurrentSid()).HasAny)
             return new(false, "SbieIni.exe가 실행 중입니다. 설정 도구를 닫고 다시 조회하세요.");
         var approved = observation.Ui.ApprovedManagementProcesses.Select(item => item.Normalize())
             .ToDictionary(item => (item.ProcessId, item.CreationTimeUtcTicks));

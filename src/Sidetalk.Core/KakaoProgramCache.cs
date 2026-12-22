@@ -71,6 +71,9 @@ internal static class KakaoProgramCache
         }
         else
         {
+            // A partial stage is preserved and blocks later retries, so refuse an
+            // already unusable source before creating one.
+            verifySource?.Invoke();
             CreatePrivateDirectory(staging);
             populate(staging);
         }

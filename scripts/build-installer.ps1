@@ -26,7 +26,7 @@ $release = if ($ReleaseDir) { [IO.Path]::GetFullPath($ReleaseDir) } else { Join-
 $setupName = 'SIDETALK-Setup.exe'
 $pinnedCompilerHash = '0A8757031B33777E4C9CBFFEE40F11A5062B36D25CBE144C1DB73B6102B80AD7'
 # Third-party programs SIDETALK controls but never redistributes.
-$forbiddenNames = @('KakaoTalk.exe', 'Start.exe', 'SandMan.exe', 'SbieCtrl.exe', 'SbieSvc.exe', 'SbieDll.dll', 'SbieDrv.sys', 'SbieIni.exe')
+$forbiddenNames = @('KakaoTalk.exe', 'KakaoTalkUI.exe', 'Start.exe', 'SandMan.exe', 'SbieCtrl.exe', 'SbieSvc.exe', 'SbieDll.dll', 'SbieDrv.sys', 'SbieIni.exe')
 $requiredFiles = @('Sidetalk.exe', 'Sidetalk.dll', 'Sidetalk.Core.dll', 'Sidetalk.deps.json', 'Sidetalk.runtimeconfig.json',
     'README.md', 'tools\IsolationProbe\Sidetalk.IsolationProbe.exe', 'tools\IsolationProbe\Sidetalk.IsolationProbe.dll')
 $staging = Join-Path $artifacts ('.installer-' + [Guid]::NewGuid().ToString('N'))

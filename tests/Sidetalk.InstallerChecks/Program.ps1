@@ -396,9 +396,11 @@ try {
         (Get-Content -LiteralPath $propsPath -Raw) -replace '<SidetalkVersion>[^<]+</SidetalkVersion>', '<SidetalkVersion>9.9.9</SidetalkVersion>' | Set-Content -LiteralPath $propsPath -NoNewline
         Assert-BuilderRefused $root 50 'Directory.Build.props is 9.9.9' 'stale version'
 
-        $root = New-BuilderRepo 'foreign'
-        Set-Content -LiteralPath (Join-Path $root 'artifacts\publish\win-x64\KakaoTalk.exe') -Value 'not redistributable'
-        Assert-BuilderRefused $root 50 'must not redistribute' 'KakaoTalk file in source'
+        foreach ($name in @('KakaoTalk.exe', 'KakaoTalkUI.exe')) {
+            $root = New-BuilderRepo ('foreign-' + [IO.Path]::GetFileNameWithoutExtension($name))
+            Set-Content -LiteralPath (Join-Path $root "artifacts\publish\win-x64\$name") -Value 'not redistributable'
+            Assert-BuilderRefused $root 50 'must not redistribute' "$name in source"
+        }
 
         $root = New-BuilderRepo 'junction'
         $publish = Join-Path $root 'artifacts\publish\win-x64'

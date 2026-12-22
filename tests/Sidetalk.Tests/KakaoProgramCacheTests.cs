@@ -12,6 +12,7 @@ internal static class KakaoProgramCacheTests
         RefuseChangedPublishedFiles();
         RefuseForeignWritableRoot();
         RetainFailedStageAndResumeCompleteStage();
+        RefuseUnverifiedSourceBeforeStaging();
         RejectInvalidFingerprints();
     }
 
@@ -88,6 +89,26 @@ internal static class KakaoProgramCacheTests
             _ => throw new InvalidOperationException("A complete stage should be resumed"), VerifyProgram);
         Assert.True(File.Exists(resumed));
         Assert.Equal(1, Directory.GetDirectories(completeRoot).Length);
+    }
+
+    private static void RefuseUnverifiedSourceBeforeStaging()
+    {
+        // Partial stages are preserved and block retries, so a source that is already
+        // known to be unusable must be refused before one is created.
+        var root = Path.Combine(TestContext.CreateRunDirectory("program-cache-source"), "cache");
+        var populateCount = 0;
+        Assert.Throws<InvalidDataException>(() => KakaoProgramCache.Ensure(root, Fingerprint,
+            stage =>
+            {
+                populateCount++;
+                File.WriteAllText(Path.Combine(stage, "partial"), "copied before the bad source file");
+                throw new InvalidDataException("synthetic source mismatch while copying");
+            }, VerifyProgram, verifySource: () => throw new InvalidDataException("synthetic installed DLL drift")));
+        Assert.Equal(0, populateCount);
+        Assert.Equal(0, Directory.GetDirectories(root).Length);
+
+        var executable = KakaoProgramCache.Ensure(root, Fingerprint, WriteProgram, VerifyProgram, verifySource: () => { });
+        Assert.True(File.Exists(executable));
     }
 
     private static void RejectInvalidFingerprints()
