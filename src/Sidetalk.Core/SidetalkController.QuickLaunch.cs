@@ -36,7 +36,7 @@ public sealed partial class SidetalkController
             var before = await Task.Run(() => InspectQuickLaunchObservation());
             RequireConsentCandidate(before.Snapshot, before.Approval, approval);
             var startExe = Path.Combine(Path.GetDirectoryName(before.Snapshot.Sandboxie.Path!)!, "Start.exe");
-            runtime.VerifyCommandFiles(startExe, before.Snapshot.Kakao.Path!);
+            await Task.Run(() => runtime.VerifyCommandFiles(startExe, before.Snapshot.Kakao.Path!));
             // Consent grants only the exact scope rederived after executable
             // verification, under the shared operation lease. It never repairs.
             var current = await Task.Run(() => InspectQuickLaunchObservation());

@@ -28,6 +28,7 @@ public static class QuickLaunchTests
         ("Quick launch: changed policy after dispatch cannot claim completion", () => Run(PostDispatchPolicyFailure)),
         ("Quick launch: damaged and partial consent records remain preserved and off", () => Run(DamagedConsentRemainsOff)),
         ("Quick launch: failed executable verification never creates intent", () => Run(ExecutableVerificationFailsClosed)),
+        ("Command verification: launch, stop and consent never verify files on the calling UI thread", VerificationLeavesCallingThread),
         ("Quick launch: concurrent revocation waits for command reconciliation", () => Run(RevocationWaitsForCommand))
     ];
 
@@ -424,6 +425,33 @@ public static class QuickLaunchTests
         Assert.True(result.Snapshot.CommandPending is null);
         Assert.Equal(0, fixture.Runner.StartCount);
         Assert.False(Directory.GetFiles(fixture.JournalDirectory, "*.intent.json").Any());
+    }
+
+    private static void VerificationLeavesCallingThread()
+    {
+        var fixture = new Fixture("command-verify-thread");
+        using var controller = fixture.Controller();
+        var threads = new System.Collections.Concurrent.ConcurrentQueue<int>();
+        fixture.Runtime.AfterVerify = () => threads.Enqueue(Environment.CurrentManagedThreadId);
+        var uiThread = 0;
+        SyntheticUiThread.Run(async () =>
+        {
+            uiThread = Environment.CurrentManagedThreadId;
+            await Enable(controller);
+            Assert.Equal(1, threads.Count);
+
+            fixture.EnqueueLaunch(completed: true);
+            await controller.LaunchAsync();
+            Assert.Equal(2, threads.Count);
+
+            fixture.Runner.ExpectStop = true;
+            fixture.Runner.Handles.Enqueue(new(new(14002, DateTime.UtcNow.Ticks, fixture.StartExe), exited: true));
+            fixture.Runner.AfterStart = () => fixture.Processes = [];
+            await controller.StopAsync();
+            Assert.Equal(3, threads.Count);
+        });
+        Assert.Equal(2, fixture.Runner.StartCount);
+        Assert.Empty(threads.Where(thread => thread == uiThread).ToArray());
     }
 
     private static async Task RevocationWaitsForCommand()
