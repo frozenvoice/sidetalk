@@ -92,6 +92,14 @@ public sealed partial class SidetalkController
         ArgumentNullException.ThrowIfNull(approval);
         RequireWritable();
         await gate.WaitAsync();
+        // Signature checks, SbieIni waits and evidence writes must not hold the caller's UI
+        // thread. Moving the whole flow keeps the final check and Start in one synchronous run.
+        try { return await Task.Run(() => CleanResidualBoxCoreAsync(approval, progress)); }
+        finally { ReleaseGate(); }
+    }
+
+    private async Task<AppSnapshot> CleanResidualBoxCoreAsync(ResidualBoxRecoveryApproval approval, IProgress<string>? progress)
+    {
         PendingCommandRecord? attempted = null;
         IDisposable? commandLease = null;
         var stage = "잔여 정리 승인 범위 확인";
@@ -181,6 +189,6 @@ public sealed partial class SidetalkController
             }
             throw;
         }
-        finally { try { commandLease?.Dispose(); } finally { ReleaseGate(); } }
+        finally { commandLease?.Dispose(); }
     }
 }
